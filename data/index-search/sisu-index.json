@@ -1,0 +1,307 @@
+{
+  "engine": "Sisu",
+  "status": "from_book",
+  "index_kind": "section_headings",
+  "entries": [
+    {
+      "label": "CYLINDERBLOCK",
+      "code": "1-15-51",
+      "printed_page": "",
+      "source_photo": "20261208_161157.jpg",
+      "photo_nr": 1,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "CYLINDER BLOCK WITH EQUIPMENT",
+      "code": "2-15-54",
+      "printed_page": "",
+      "source_photo": "20261208_161204.jpg",
+      "photo_nr": 2,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "SPARES TO BE DELEVERED SEPARATELY",
+      "code": "2ET-675",
+      "printed_page": "",
+      "source_photo": "20261208_161210.jpg",
+      "photo_nr": 3,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "ENGINE REPAIR PARTS",
+      "code": "2KO-525",
+      "printed_page": "",
+      "source_photo": "20261208_161216.jpg",
+      "photo_nr": 4,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "GEAR HOUSING",
+      "code": "3-15-53",
+      "printed_page": "",
+      "source_photo": "20261208_161222.jpg",
+      "photo_nr": 5,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "FLYWHEEL HOUSING",
+      "code": "4-15-70",
+      "printed_page": "",
+      "source_photo": "20261208_161227.jpg",
+      "photo_nr": 6,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "CRANKSHAFT",
+      "code": "5-15-51",
+      "printed_page": "",
+      "source_photo": "20261208_161236.jpg",
+      "photo_nr": 7,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD",
+      "code": "6-15-1YP",
+      "printed_page": "",
+      "source_photo": "20261208_161245.jpg",
+      "photo_nr": 8,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "VALVE MECHANISM",
+      "code": "8-15-53",
+      "printed_page": "",
+      "source_photo": "20261208_161251.jpg",
+      "photo_nr": 9,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "CYLINDER HEAD",
+      "code": "9-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161258.jpg",
+      "photo_nr": 10,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "VALVE COVER",
+      "code": "10-15-53",
+      "printed_page": "",
+      "source_photo": "20261208_161304.jpg",
+      "photo_nr": 11,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "OIL SUMP",
+      "code": "12-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161310.jpg",
+      "photo_nr": 12,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "OIL PUMP",
+      "code": "13-15-57",
+      "printed_page": "",
+      "source_photo": "20261208_161317.jpg",
+      "photo_nr": 13,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "OIL COOLER",
+      "code": "15-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161428.jpg",
+      "photo_nr": 14,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "OIL PUMP",
+      "code": "16-15-50",
+      "printed_page": "",
+      "source_photo": "20261208_161436.jpg",
+      "photo_nr": 15,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "INJECTION PUMP",
+      "code": "18-15-77",
+      "printed_page": "",
+      "source_photo": "20261208_161454.jpg",
+      "photo_nr": 16,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "FEED PUMP",
+      "code": "20-15-10",
+      "printed_page": "",
+      "source_photo": "20261208_161500.jpg",
+      "photo_nr": 17,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "DELIVERY PIPES",
+      "code": "21-15-54",
+      "printed_page": "",
+      "source_photo": "20261208_161507.jpg",
+      "photo_nr": 18,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "INJECTOR",
+      "code": "22-15-2",
+      "printed_page": "",
+      "source_photo": "20261208_161514.jpg",
+      "photo_nr": 20,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "FUEL FILTER",
+      "code": "24-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161519.jpg",
+      "photo_nr": 21,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "INLET AND EXHAUST MANIFOLD",
+      "code": "26-15-59",
+      "printed_page": "",
+      "source_photo": "20261208_161529.jpg",
+      "photo_nr": 22,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "PIPING OF TURBO",
+      "code": "27-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161537.jpg",
+      "photo_nr": 23,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "AIR FILTER",
+      "code": "29-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161546.jpg",
+      "photo_nr": 24,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "ENGINE HEATER",
+      "code": "30-15-64",
+      "printed_page": "",
+      "source_photo": "20261208_161552.jpg",
+      "photo_nr": 25,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "BELT TIGHTENER",
+      "code": "32-15-52",
+      "printed_page": "",
+      "source_photo": "20261208_161133.jpg",
+      "photo_nr": 26,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "STARTER MOTOR",
+      "code": "34-15-3",
+      "printed_page": "",
+      "source_photo": "20261208_161121.jpg",
+      "photo_nr": 27,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "To the User",
+      "code": "",
+      "printed_page": "4",
+      "source_photo": "20261208_161324.jpg",
+      "photo_nr": 28,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "Construction",
+      "code": "",
+      "printed_page": "7",
+      "source_photo": "20261208_161348.jpg",
+      "photo_nr": 31,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "Additional Service and Adjusting",
+      "code": "",
+      "printed_page": "45",
+      "source_photo": "20261208_161149.jpg",
+      "photo_nr": 36,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    },
+    {
+      "label": "KÄYTTÖOHJEITA / ANVISNINGAR / INSTRUCTIONS / GEBRAUCHSANWEISUNG",
+      "code": "",
+      "printed_page": "",
+      "source_photo": "20261208_161139.jpg",
+      "photo_nr": 37,
+      "index_photo": "",
+      "kind": "section",
+      "check_status": "needs_review"
+    }
+  ]
+}

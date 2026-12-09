@@ -1,0 +1,18 @@
+{
+  "_note": "ALLEEN TEST. Geen goedgekeurde kandidaten, geen koppeling. Dit paar is handmatig gekozen om scherm en knoppen te testen. Wordt nergens gebruikt voor inventaris of voorraad.",
+  "kind": "test",
+  "approved_candidates": false,
+  "items": [
+    {
+      "id": "test-WA0123-27-15-52-pos17",
+      "label": "TESTPAAR – geen bevestigde match",
+      "inventory_file": "IMG-20261122-WA0123.jpg",
+      "manual_photo": "20261208_161537.jpg",
+      "sisu_part_index": 469,
+      "page_code": "27-15-52",
+      "pos": "17",
+      "part_number_printed": "8363 24898",
+      "why": "Handmatig gekozen om de indeling te testen: het nummer 836324898 staat in het boek (27-15-52, pos 17) en lijkt op het etiket. Nog door niemand bevestigd."
+    }
+  ]
+}

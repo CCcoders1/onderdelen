@@ -1,0 +1,1540 @@
+{
+ "engine": "Sisu",
+ "book": "SisuDiesel spare parts",
+ "sections": [
+  {
+   "page_code": "1-15-51",
+   "title": "CYLINDERBLOCK",
+   "sheets": [
+    {
+     "photo": "20261208_161157.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+     ],
+     "pos_range": [
+      1,
+      22
+     ]
+    }
+   ],
+   "row_count": 22
+  },
+  {
+   "page_code": "2-15-54",
+   "title": "CYLINDER BLOCK WITH EQUIPMENT",
+   "sheets": [
+    {
+     "photo": "20261208_161204.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94
+     ],
+     "pos_range": [
+      1,
+      27
+     ]
+    }
+   ],
+   "row_count": 27
+  },
+  {
+   "page_code": "2ET-675",
+   "title": "SPARES TO BE DELEVERED SEPARATELY",
+   "sheets": [
+    {
+     "photo": "20261208_161210.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      95,
+      96,
+      97,
+      98
+     ],
+     "pos_range": null
+    }
+   ],
+   "row_count": 4
+  },
+  {
+   "page_code": "2KO-525",
+   "title": "ENGINE REPAIR PARTS",
+   "sheets": [
+    {
+     "photo": "20261208_161216.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+     ],
+     "pos_range": null
+    }
+   ],
+   "row_count": 17
+  },
+  {
+   "page_code": "3-15-53",
+   "title": "GEAR HOUSING",
+   "sheets": [
+    {
+     "photo": "20261208_161222.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138
+     ],
+     "pos_range": [
+      1,
+      23
+     ]
+    }
+   ],
+   "row_count": 23
+  },
+  {
+   "page_code": "4-15-70",
+   "title": "FLYWHEEL HOUSING",
+   "sheets": [
+    {
+     "photo": "20261208_161227.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155
+     ],
+     "pos_range": [
+      1,
+      17
+     ]
+    }
+   ],
+   "row_count": 17
+  },
+  {
+   "page_code": "5-15-51",
+   "title": "CRANKSHAFT",
+   "sheets": [
+    {
+     "photo": "20261208_161236.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177
+     ],
+     "pos_range": [
+      1,
+      22
+     ]
+    }
+   ],
+   "row_count": 22
+  },
+  {
+   "page_code": "6-15-1YP",
+   "title": "BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD",
+   "sheets": [
+    {
+     "photo": "20261208_161245.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+     ],
+     "pos_range": null
+    }
+   ],
+   "row_count": 32
+  },
+  {
+   "page_code": "8-15-53",
+   "title": "VALVE MECHANISM",
+   "sheets": [
+    {
+     "photo": "20261208_161251.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229
+     ],
+     "pos_range": [
+      1,
+      19
+     ]
+    }
+   ],
+   "row_count": 20
+  },
+  {
+   "page_code": "9-15-52",
+   "title": "CYLINDER HEAD",
+   "sheets": [
+    {
+     "photo": "20261208_161258.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+     ],
+     "pos_range": [
+      1,
+      17
+     ]
+    }
+   ],
+   "row_count": 17
+  },
+  {
+   "page_code": "10-15-53",
+   "title": "VALVE COVER",
+   "sheets": [
+    {
+     "photo": "20261208_161304.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257
+     ],
+     "pos_range": [
+      1,
+      11
+     ]
+    }
+   ],
+   "row_count": 11
+  },
+  {
+   "page_code": "12-15-52",
+   "title": "OIL SUMP",
+   "sheets": [
+    {
+     "photo": "20261208_161310.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275
+     ],
+     "pos_range": [
+      1,
+      17
+     ]
+    }
+   ],
+   "row_count": 18
+  },
+  {
+   "page_code": "13-15-57",
+   "title": "OIL PUMP",
+   "sheets": [
+    {
+     "photo": "20261208_161317.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298
+     ],
+     "pos_range": [
+      1,
+      22
+     ]
+    }
+   ],
+   "row_count": 23
+  },
+  {
+   "page_code": "15-15-52",
+   "title": "OIL COOLER",
+   "sheets": [
+    {
+     "photo": "20261208_161428.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312
+     ],
+     "pos_range": [
+      1,
+      13
+     ]
+    }
+   ],
+   "row_count": 13
+  },
+  {
+   "page_code": "16-15-50",
+   "title": "OIL PUMP",
+   "sheets": [
+    {
+     "photo": "20261208_161436.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323
+     ],
+     "pos_range": [
+      1,
+      11
+     ]
+    }
+   ],
+   "row_count": 11
+  },
+  {
+   "page_code": "18-15-77",
+   "title": "INJECTION PUMP",
+   "sheets": [
+    {
+     "photo": "20261208_161454.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349
+     ],
+     "pos_range": [
+      1,
+      26
+     ]
+    }
+   ],
+   "row_count": 26
+  },
+  {
+   "page_code": "20-15-10",
+   "title": "FEED PUMP",
+   "sheets": [
+    {
+     "photo": "20261208_161500.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368
+     ],
+     "pos_range": [
+      1,
+      18
+     ]
+    }
+   ],
+   "row_count": 19
+  },
+  {
+   "page_code": "21-15-54",
+   "title": "DELIVERY PIPES",
+   "sheets": [
+    {
+     "photo": "20261208_161507.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 2,
+     "rows": [
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395
+     ],
+     "pos_range": [
+      1,
+      25
+     ]
+    },
+    {
+     "photo": "20261208_161127.jpg",
+     "sheet_nr": 2,
+     "sheets_total": 2,
+     "rows": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     "pos_range": [
+      26,
+      33
+     ]
+    }
+   ],
+   "row_count": 35
+  },
+  {
+   "page_code": "22-15-2",
+   "title": "INJECTOR",
+   "sheets": [
+    {
+     "photo": "20261208_161514.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418
+     ],
+     "pos_range": [
+      1,
+      5
+     ]
+    }
+   ],
+   "row_count": 23
+  },
+  {
+   "page_code": "24-15-52",
+   "title": "FUEL FILTER",
+   "sheets": [
+    {
+     "photo": "20261208_161519.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437
+     ],
+     "pos_range": [
+      1,
+      19
+     ]
+    }
+   ],
+   "row_count": 19
+  },
+  {
+   "page_code": "26-15-59",
+   "title": "INLET AND EXHAUST MANIFOLD",
+   "sheets": [
+    {
+     "photo": "20261208_161529.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452
+     ],
+     "pos_range": [
+      1,
+      15
+     ]
+    }
+   ],
+   "row_count": 15
+  },
+  {
+   "page_code": "27-15-52",
+   "title": "PIPING OF TURBO",
+   "sheets": [
+    {
+     "photo": "20261208_161537.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      453,
+      454,
+      455,
+      456,
+      457,
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478
+     ],
+     "pos_range": [
+      1,
+      26
+     ]
+    }
+   ],
+   "row_count": 26
+  },
+  {
+   "page_code": "29-15-52",
+   "title": "AIR FILTER",
+   "sheets": [
+    {
+     "photo": "20261208_161546.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502
+     ],
+     "pos_range": [
+      1,
+      23
+     ]
+    }
+   ],
+   "row_count": 24
+  },
+  {
+   "page_code": "30-15-64",
+   "title": "ENGINE HEATER",
+   "sheets": [
+    {
+     "photo": "20261208_161552.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      503,
+      504,
+      505,
+      506,
+      507
+     ],
+     "pos_range": [
+      1,
+      4
+     ]
+    }
+   ],
+   "row_count": 5
+  },
+  {
+   "page_code": "32-15-52",
+   "title": "BELT TIGHTENER",
+   "sheets": [
+    {
+     "photo": "20261208_161133.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pos_range": [
+      1,
+      14
+     ]
+    }
+   ],
+   "row_count": 15
+  },
+  {
+   "page_code": "34-15-3",
+   "title": "STARTER MOTOR",
+   "sheets": [
+    {
+     "photo": "20261208_161121.jpg",
+     "sheet_nr": 1,
+     "sheets_total": 1,
+     "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ],
+     "pos_range": [
+      1,
+      22
+     ]
+    }
+   ],
+   "row_count": 23
+  }
+ ],
+ "bookpages": [
+  {
+   "photo": "20261208_161324.jpg",
+   "page_code": "4",
+   "title": "To the User",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161332.jpg",
+   "page_code": "5",
+   "title": "To the User",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161340.jpg",
+   "page_code": "6",
+   "title": "To the User",
+   "row_count": 1,
+   "rows": [
+    299
+   ]
+  },
+  {
+   "photo": "20261208_161348.jpg",
+   "page_code": "7",
+   "title": "Construction",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161354.jpg",
+   "page_code": "12",
+   "title": "Construction",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161401.jpg",
+   "page_code": "13",
+   "title": "Construction",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161410.jpg",
+   "page_code": "16",
+   "title": "Construction",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161418.jpg",
+   "page_code": "18",
+   "title": "COOLING SYSTEM",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161149.jpg",
+   "page_code": "45",
+   "title": "Additional Service and Adjusting",
+   "row_count": 0,
+   "rows": []
+  },
+  {
+   "photo": "20261208_161139.jpg",
+   "page_code": "",
+   "title": "INSTRUCTIONS",
+   "row_count": 0,
+   "rows": []
+  }
+ ],
+ "pages": {
+  "20261208_161121.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161121.jpg",
+   "drive_file_id": "14XZH_G3PnseQW0hQ2_LoVrgO8XZoOWUD",
+   "page_code": "34-15-3",
+   "group_or_assembly": "STARTER MOTOR",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "23",
+   "check_status": "needs_review"
+  },
+  "20261208_161127.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161127.jpg",
+   "drive_file_id": "13ioA7OelrRkiLID8l3jJZGXqho_loKpV",
+   "page_code": "21-15-54",
+   "group_or_assembly": "DELIVERY PIPES",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "8",
+   "check_status": "needs_review"
+  },
+  "20261208_161133.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161133.jpg",
+   "drive_file_id": "1x9luni2ZfRWJf4PGvnlkeo7lk1h-5OG3",
+   "page_code": "32-15-52",
+   "group_or_assembly": "BELT TIGHTENER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "15",
+   "check_status": "needs_review"
+  },
+  "20261208_161139.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161139.jpg",
+   "drive_file_id": "1kAsAUR-PsgaO3xiSU85TwAItttGZd8s4",
+   "page_code": "",
+   "group_or_assembly": "INSTRUCTIONS",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161149.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161149.jpg",
+   "drive_file_id": "1AVT6q5swLiDvEFJHJ7vFZ1mx4voFh031",
+   "page_code": "45",
+   "group_or_assembly": "Additional Service and Adjusting",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161157.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161157.jpg",
+   "drive_file_id": "1zB6Pm8_ya0V-m1lTO1z49g2MKZh26vl2",
+   "page_code": "1-15-51",
+   "group_or_assembly": "CYLINDERBLOCK",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "22",
+   "check_status": "needs_review"
+  },
+  "20261208_161204.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161204.jpg",
+   "drive_file_id": "1C9ZmyZF8zQdHf_D9SFQHwaahkQ7JrgJW",
+   "page_code": "2-15-54",
+   "group_or_assembly": "CYLINDER BLOCK WITH EQUIPMENT",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "27",
+   "check_status": "needs_review"
+  },
+  "20261208_161210.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161210.jpg",
+   "drive_file_id": "1FfKfjCaINhBNkbcD2W2SOh5Mkd9HqImL",
+   "page_code": "2ET-675",
+   "group_or_assembly": "SPARES TO BE DELEVERED SEPARATELY",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "4",
+   "check_status": "needs_review"
+  },
+  "20261208_161216.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161216.jpg",
+   "drive_file_id": "1xlQsWuMnG4A8jFWoBmnEWq5Q9HGo_snp",
+   "page_code": "2KO-525",
+   "group_or_assembly": "ENGINE REPAIR PARTS",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "17",
+   "check_status": "needs_review"
+  },
+  "20261208_161222.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161222.jpg",
+   "drive_file_id": "1kZdtqG4m0f5pJjsLCN3D4vkLdiZG2M1j",
+   "page_code": "3-15-53",
+   "group_or_assembly": "GEAR HOUSING",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "23",
+   "check_status": "needs_review"
+  },
+  "20261208_161227.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161227.jpg",
+   "drive_file_id": "1O7yp-I7wDOOzvneNniojfG5RNtqSnMr5",
+   "page_code": "4-15-70",
+   "group_or_assembly": "FLYWHEEL HOUSING",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "17",
+   "check_status": "needs_review"
+  },
+  "20261208_161236.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161236.jpg",
+   "drive_file_id": "1rkPO2YB4h6sOD2Y38tRTYT7HxYC9N73O",
+   "page_code": "5-15-51",
+   "group_or_assembly": "CRANKSHAFT",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "22",
+   "check_status": "needs_review"
+  },
+  "20261208_161245.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161245.jpg",
+   "drive_file_id": "1V6GOyRAxYwFpc-aIJrWJpo_2RY5Fewk-",
+   "page_code": "6-15-1YP",
+   "group_or_assembly": "BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "32",
+   "check_status": "needs_review"
+  },
+  "20261208_161251.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161251.jpg",
+   "drive_file_id": "1O49zCauVIJBl8DukACaNKwhxUDHYmfd0",
+   "page_code": "8-15-53",
+   "group_or_assembly": "VALVE MECHANISM",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "20",
+   "check_status": "needs_review"
+  },
+  "20261208_161258.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161258.jpg",
+   "drive_file_id": "1mpp4Jl-VZHcOzAwzy9HfbcRgGhNy323y",
+   "page_code": "9-15-52",
+   "group_or_assembly": "CYLINDER HEAD",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "17",
+   "check_status": "needs_review"
+  },
+  "20261208_161304.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161304.jpg",
+   "drive_file_id": "1FRBHy5gcxuXiyIknPkhd9TrOCACZZ1jQ",
+   "page_code": "10-15-53",
+   "group_or_assembly": "VALVE COVER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "11",
+   "check_status": "needs_review"
+  },
+  "20261208_161310.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161310.jpg",
+   "drive_file_id": "19hn4inxtLxzKL_ZIDgNXok7oLKLKtz2x",
+   "page_code": "12-15-52",
+   "group_or_assembly": "OIL SUMP",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "18",
+   "check_status": "needs_review"
+  },
+  "20261208_161317.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161317.jpg",
+   "drive_file_id": "121mZ53sykkgiqTsSZQCTKA-HHKzzckr5",
+   "page_code": "13-15-57",
+   "group_or_assembly": "OIL PUMP",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "23",
+   "check_status": "needs_review"
+  },
+  "20261208_161324.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161324.jpg",
+   "drive_file_id": "1egPXE4Vr75f2CnhlxbvXD_0LaF_bKi-3",
+   "page_code": "4",
+   "group_or_assembly": "To the User",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161332.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161332.jpg",
+   "drive_file_id": "1SbcVYiCVTGkDYYdzwfLIv3xUAHDLTWuL",
+   "page_code": "5",
+   "group_or_assembly": "To the User",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161340.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161340.jpg",
+   "drive_file_id": "1cZVCyfSB5yJdJtZDGXIVPgvzYJbyW_AE",
+   "page_code": "6",
+   "group_or_assembly": "To the User",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "1",
+   "check_status": "needs_review"
+  },
+  "20261208_161348.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161348.jpg",
+   "drive_file_id": "1aRS77eUNI51Xci8QDa7z5_ATSgxm-xPN",
+   "page_code": "7",
+   "group_or_assembly": "Construction",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161354.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161354.jpg",
+   "drive_file_id": "1FTh4DE8q96jFEyTofVcbWwdPoeZAkxew",
+   "page_code": "12",
+   "group_or_assembly": "Construction",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161401.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161401.jpg",
+   "drive_file_id": "1IXOcpOJorRWH2XTE8vypQajmT7k2XlJJ",
+   "page_code": "13",
+   "group_or_assembly": "Construction",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161410.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161410.jpg",
+   "drive_file_id": "1BF2t4gMUbfhwL9qFAkvfd3vJeihNvzTL",
+   "page_code": "16",
+   "group_or_assembly": "Construction",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161418.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161418.jpg",
+   "drive_file_id": "1ehpGxfzUxtvnaROaA3HqtGDI7YXbBLvF",
+   "page_code": "18",
+   "group_or_assembly": "COOLING SYSTEM",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "0",
+   "check_status": "needs_review"
+  },
+  "20261208_161428.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161428.jpg",
+   "drive_file_id": "1sjxWf3hmDEUYQH2ZqSkYSPxw5AS0-LP9",
+   "page_code": "15-15-52",
+   "group_or_assembly": "OIL COOLER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "13",
+   "check_status": "needs_review"
+  },
+  "20261208_161436.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161436.jpg",
+   "drive_file_id": "1miRAJgDntvLMzKU1DDMY0l7e6sfkyfZq",
+   "page_code": "16-15-50",
+   "group_or_assembly": "OIL PUMP",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "11",
+   "check_status": "needs_review"
+  },
+  "20261208_161454.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161454.jpg",
+   "drive_file_id": "1v6lil_PCR5--vvfZa3mVxTtEhiI3q-lg",
+   "page_code": "18-15-77",
+   "group_or_assembly": "INJECTION PUMP",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "26",
+   "check_status": "needs_review"
+  },
+  "20261208_161500.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161500.jpg",
+   "drive_file_id": "1hmYQzZ_kGOsPaQuiWpTP5Gq34d2c60uE",
+   "page_code": "20-15-10",
+   "group_or_assembly": "FEED PUMP",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "19",
+   "check_status": "needs_review"
+  },
+  "20261208_161507.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161507.jpg",
+   "drive_file_id": "1ZSrdNfmn-dpauJ2njGn3kkgQD4eqOJJd",
+   "page_code": "21-15-54",
+   "group_or_assembly": "DELIVERY PIPES",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "27",
+   "check_status": "needs_review"
+  },
+  "20261208_161514.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161514.jpg",
+   "drive_file_id": "1CwPgOVztRvCV5yReDsnJIgNTxrKHfA8P",
+   "page_code": "22-15-2",
+   "group_or_assembly": "INJECTOR",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "23",
+   "check_status": "needs_review"
+  },
+  "20261208_161519.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161519.jpg",
+   "drive_file_id": "1ACoL_xu7DL-kb9tBVNx1H1jqj00wpZd0",
+   "page_code": "24-15-52",
+   "group_or_assembly": "FUEL FILTER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "19",
+   "check_status": "needs_review"
+  },
+  "20261208_161529.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161529.jpg",
+   "drive_file_id": "1-P5NZ1q7CXSRksJ9sg61aiUa3kY848Zb",
+   "page_code": "26-15-59",
+   "group_or_assembly": "INLET AND EXHAUST MANIFOLD",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "15",
+   "check_status": "needs_review"
+  },
+  "20261208_161537.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161537.jpg",
+   "drive_file_id": "1cR6ek_jJ9-1ML9h6Goqa-BMXsspfrbBS",
+   "page_code": "27-15-52",
+   "group_or_assembly": "PIPING OF TURBO",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "26",
+   "check_status": "needs_review"
+  },
+  "20261208_161546.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161546.jpg",
+   "drive_file_id": "1XatY7_AxbJa-zTcli0osXG9dVfyOpY-V",
+   "page_code": "29-15-52",
+   "group_or_assembly": "AIR FILTER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "24",
+   "check_status": "needs_review"
+  },
+  "20261208_161552.jpg": {
+   "engine": "Sisu",
+   "book": "SisuDiesel spare parts",
+   "source_photo": "20261208_161552.jpg",
+   "drive_file_id": "1krqcGG6DS7I1JMeaeewKH0f2RdZC5NX3",
+   "page_code": "30-15-64",
+   "group_or_assembly": "ENGINE HEATER",
+   "sheet_in_group": "",
+   "revision": "",
+   "cropped_image": "",
+   "row_count": "5",
+   "check_status": "needs_review"
+  }
+ }
+}

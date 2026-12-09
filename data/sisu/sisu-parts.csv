@@ -1,0 +1,509 @@
+engine,page_code,group_or_assembly,pos,part_number,part_number_printed,qty,name_en,name_de,name_fi,name_sv,name_fr,name_es,notes,included_in_assembly,source_photo,check_status
+Sisu,34-15-3,STARTER MOTOR,,836130388,8361 30388,1,Starter motor,Anlaßmotor,Käynnistinmoottori,Startmotor,,,,no,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,1,835330712,8353 30712,1,Armature,Anker,Ankkuri,Ankare,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,2,835330713,8353 30713,1,Spacing plate,Zwischenplatte,Välilevy,Mellanlägg,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,3,836016705,8360 16705,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,4,835330714,8353 30714,1,Drive gear,Schiebezahnrad,Siirtohammaspyörä,Startdrev,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,5,835330715,8353 30715,2,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,6,835339735,8353 39735,1,Bearing bracing,Lagerschild,Laakerikilpi,Lagersköld,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,7,836014076,8360 14076,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,8,835330719,8353 30719,1,Bearing bracing,Lagerschild,Laakerikilpi,Lagersköld,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,9,835330720,8353 30720,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,10,836116849,8361 16849,1,Control fork,Schaltgabel,Siirtohaarukka,Skiftgaffel,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,11,835330716,8353 30716,1,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,12,500450802,5004 50802,1,Washer,Scheibe,Aluslevy,Bricka,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,13,836115253,8361 15253,1,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,14,835330717,8353 30717,2,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,15,835330721,8353 30721,2,Washer,Scheibe,Aluslevy,Bricka,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,16,504600602,5046 00602,2,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,17,835330733,8353 30733,1,Clamp,Klammer,Pidin,Klämma,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,18,835330718,8353 30718,4,Spring,Feder,Jousi,Fjäder,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,19,835330734,8353 30734,1,Winding set,Wicklungssatz,Käämisarja,Fältlindningsats,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,20,836015194,8360 15194,4,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,21,836116851,8361 16851,3,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161121.jpg,needs_review
+Sisu,34-15-3,STARTER MOTOR,22,836116852,8361 16852,1,Solenoid,Magnetspule,Solenoidi,Solenoid,,,,yes,20261208_161121.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,26,836324442,8363 24442,8,Rubber plate,Gummiplatte,Kumilevy,Gummiplatta,,,,yes,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,27,836355330,8363 55330,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,28,835331289,8353 31289,5,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,29,615870710,6158 70710,7,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,30,835336943,8353 36943,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,31,836652377,8366 52377,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,32,602069813,6020 69813,1,Band,Binde,Side,Band,,,,no,20261208_161127.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,33,836355435,8363 55435,6,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161127.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,,836128924,8361 28924,1,Belt tightener,Riemenspanner,Hihnankiristin,Remspännare,,,,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,1,617330052,6173 30052,1,Circlip,Sicherungring,Varmistinrengas,Låsring,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,2,835328920,8353 28920,1,Shaft,Achse,Akseli,Axel,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,3,610063044,6100 63044,2,Bearing,Lager,Laakeri,Lager,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,4,836128921,8361 28921,1,Sleeve,Hülse,Holkki,Hylsa,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,5,835328919,8353 28919,1,V-belt pulley,Keilriemenrad,Kiilahihnapyörä,Kilremskiva,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,6,836128923,8361 28923,1,Mounting plate,Befestigungsplatte,Kiinnityslevy,Fästplåt,,,,yes,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,7,529801570,5298 01570,1,Screw,Schraube,Ruuvi,Skruv,,,M8 x 120,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,8,836120989,8361 20989,1,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,9,504600800,5046 00800,2,Nut,Mutter,Mutteri,Mutter,,,M8,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,10,836652095,8366 52095,1,Sleeve,Hülse,Holkki,Hylsa,,,,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,11,836012782,8360 12782,1,Sleeve,Hülse,Holkki,Hylsa,,,,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,12,529801440,5298 01440,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 45,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,13,836128925,8361 28925,1,Belt tightener,Riemenspanner,Hihnankiristin,Remspännare,,,,no,20261208_161133.jpg,needs_review
+Sisu,32-15-52,BELT TIGHTENER,14,684121350,6841 21350,2,V-belt,Keilriemen,Kiilahihna,Kilrem,,,,no,20261208_161133.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,1,836847275,8368 47275,1,Cylinderblock,Zylinderblock,Sylinteriryhmä,Cylinderblock,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,2,836322610,8363 22610,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,3,,,6,Bearing cover,Lagerdeckel,Laakerinkansi,Lagerlock,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,4,836214478,8362 14478,12,Guide sleeve,Führungshülse,Ohjainholkki,Styrhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,5,,,1,Bearing cover,Lagerdeckel,Laakerinkansi,Lagerlock,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,6,836214478,8362 14478,2,Guide sleeve,Führungshülse,Ohjainholkki,Styrhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,7,529903180,5299 03180,14,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,8,640016018,6400 16018,1,Plug,Stopfen,Tulppa,Plugg,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,9,836852460,8368 52460,2,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,10,836852459,8368 52459,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,11,836852461,8368 52461,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,12,836647420,8366 47420,6,Cylinder liner,Zylinderlaufbuchse,Sylinteriputki,Cylinderfoder,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,13,836647502,8366 47502,12,O-ring,O-ring,O-rengas,O-ring,,,S2,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,14,836647503,8366 47503,6,O-ring,O-ring,O-rengas,O-ring,,,S2,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,15,640016016,6400 16016,4,Plug,Stopfen,Tulppa,Plugg,,,S2,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,16,836852744,8368 52744,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,17,836129709,8361 29709,1,Shaft,Achse,Akseli,Axel,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,18,836129863,8361 29863,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,19,836129844,8361 29844,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,20,836129845,8361 29845,1,Flange,Flansch,Laippa,Fläns,,,,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,21,528801860,5288 01860,1,Screw,Schraube,Ruuvi,Skruv,,,M10 x 55,no,20261208_161157.jpg,needs_review
+Sisu,1-15-51,CYLINDERBLOCK,22,529902680,5299 02680,1,Screw,Schraube,Ruuvi,Skruv,,,M14 x 65,no,20261208_161157.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,1,640325110,6403 25110,2,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,2,615571014,6155 71014,3,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,3,836014334,8360 14334,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,4,615881824,6158 81824,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,5,836019756,8360 19756,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,6,640325018,6403 25018,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,7,615881822,6158 81822,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,8,528801362,5288 01362,4,Screw,Schraube,Ruuvi,Skruv,,,M8 x 16,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,9,836659543,8366 59543,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,10,836659544,8366 59544,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,11,836120022,8361 20022,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,12,836852410,8368 52410,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,13,836119837,8361 19837,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,14,640016018,6400 16018,2,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,15,640016040,6400 16040,3,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,16,528801380,5288 01380,6,Screw,Schraube,Ruuvi,Skruv,,,M8 x 20,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,17,836846444,8368 46444,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,18,836322852,8363 22852,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,19,836846231,8368 46231,6,Pipe,Rohr,Putki,Rör,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,20,836338601,8363 38601,6,Valve,Ventil,Venttiili,Ventil,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,21,836640770,8366 40770,1,Sensor,Geber,Anturi,Givare,,,0-5bar,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,22,836324441,8363 24441,2,Engine bracket,Motorbefestigung,Kiinnityskorva,Motorfäste,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,23,528802620,5288 02620,2,Screw,Schraube,Ruuvi,Skruv,,,M14 x 35,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,24,528802640,5288 02640,4,Screw,Schraube,Ruuvi,Skruv,,,M14 x 45,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,25,887283758,8872 83758,1,Pressure switch,Druckschalter,Painekytkin,Tryckbrytare,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,26,640025010,6400 25010,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161204.jpg,needs_review
+Sisu,2-15-54,CYLINDER BLOCK WITH EQUIPMENT,27,836664377,8366 64377,1,Cock,Kran,Hana,Kran,,,,no,20261208_161204.jpg,needs_review
+Sisu,2ET-675,SPARES TO BE DELEVERED SEPARATELY,,836347925,8363 47925,1,Radiator,Kühler,Jäähdytin,Kylare,,,,no,20261208_161210.jpg,needs_review
+Sisu,2ET-675,SPARES TO BE DELEVERED SEPARATELY,,836346855,8363 46855,1,"Hose, upper","Schlauch, oben",Ylävesiletku,Övreslang,,,,no,20261208_161210.jpg,needs_review
+Sisu,2ET-675,SPARES TO BE DELEVERED SEPARATELY,,836346857,8363 46857,1,"Hose, lower",Unt.Waßerschlauch,Alavesiletku,Nedreslang,,,,no,20261208_161210.jpg,needs_review
+Sisu,2ET-675,SPARES TO BE DELEVERED SEPARATELY,,602083550,6020 83550,4,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161210.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836647933,8366 47933,,"Cylinder liner, flange thickness","Zylinderlaufbuchse, Flanschhöhe","Sylinteriputki, laipan vahvuus","Cylinderfoder, fläns tjocklek",,,"9,08",no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836647934,8366 47934,,"Cylinder liner, flange thickness","Zylinderlaufbuchse, Flanschhöhe","Sylinteriputki, laipan vahvuus","Cylinderfoder, fläns tjocklek",,,"9,13",no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836647935,8366 47935,,"Cylinder liner, flange thickness","Zylinderaufbuchse, Flanschhöhe","Sylinteriputki, laipan vahvuus","Cylinderfoder, fläns tjocklek",,,"9,23",no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,835328899,8353 28899,,"Crankshaft seal spacer ring, front","Distanzring für Kurbelwellen dichtung, vorne","Kampiakselin etup. tiivisteen siirtorengas,","Vevaxeltätningens distansring, främre",,,3 mm,no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836020054,8360 20054,,"Crankshaft seal spacer ring, rear","Distanzring für Kurbelwellen dichtung, hinter","Kampiakselin takap. tiivisteen siirtorengas,","Vevaxeltätningens distansring, bakre",,,2 mm,no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836324661,8363 24661,,"Camshaft bearing bush, outer","Lagerbüchse der Nockenwelle, Aussendiam","Nokka-akselin laakeriholkki, ulko","Kamaxelns lagerbussning, ytter",,,"Ø +0,4 mm",no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836140950,8361 40950,,"Main bearing, outer Ø 1,0 mm oversize and inner Ø 0,5 mm undersize","Hauptlager, Aussendiam Ø 1,0 mm Übermaß und Innendiam Ø 0,5 mm Mindermaß","Päälaakeri, ulko Ø 1,0 mm ylisuuri ja sisä Ø 0,5 mm alisuuri","Ramlager, ytter Ø 1,0 mm överstorlek och inre Ø 0,5 mm understorlek",,,,no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836840663,8368 40663,,Gasket set for cylinder head,Dichtungssatz für Zylinderkopf,Sylinterikannen tiivistesarja,Packningssats för cylinderlock,,,(S1),no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836840664,8368 40664,,Gasket set for engine,Dichtungssatz für Motor,Moottorin tiivistesarja,Packningssats för motor,,,(S2 + S1),no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836840707,8368 40707,,Engine repair kit,Reparatursatz für Motor,Moottorin korjauspaketti,Motor reparationssats,,,620 DSG/DSM,no,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836647420,8366 47420,6,Cylinder liner,Zylinderlaufbuchse,Sylinteriputki,Cylinderfoder,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836640073,8366 40073,6,Piston,Kolben,Mäntä,Kolv,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836110552,8361 10552,6,Big-end bearing,Pleuellager,Kiertokangen laakeri,Vevstakslager,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836655514,8366 55514,7,Main bearing,Hauptlager,Päälaakeri,Ramlager,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836119459,8361 19459,2,Thrust plate,Druckplatte,Painelevy,Tryckplatta,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836647133,8366 47133,1,Oil filter,Ölfilter,Öljynsuodatin,Oljefilter,,,,yes,20261208_161216.jpg,needs_review
+Sisu,2KO-525,ENGINE REPAIR PARTS,,836840664,8368 40664,1,Gasket set,Dichtungssatz,Tiivistesarja,Packningssats,,,,yes,20261208_161216.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,1,836647406,8366 47406,1,Gear housing,Zahnradgehäuse,Hammaspyöräkotelo,Transmissionskåpa,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,2,836647419,8366 47419,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,3,528801400,5288 01400,9,Screw,Schraube,Ruuvi,Skruv,,,M8x25,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,4,546801380,5468 01380,5,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,M8x20,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,5,598359850,5983 59850,4,Pin,Splint,Sokka,Sprint,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,6,529801440,5298 01440,2,Screw,Schraube,Ruuvi,Skruv,,,M8x45,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,7,529801450,5298 01450,1,Screw,Schraube,Ruuvi,Skruv,,,M8x50,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,8,528801362,5288 01362,1,Screw,Schraube,Ruuvi,Skruv,,,M8x16,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,9,836847536,8368 47536,1,Timing mark,Einstellmarke,Ajoitusmerkki,Inställningsmärke,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,10,836647572,8366 47572,1,Front cover,Vorderdeckel,Etukansi,Framlock,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,11,836129942,8361 29942,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,12,529801500,5298 01500,2,Screw,Schraube,Ruuvi,Skruv,,,M8x75,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,13,528801420,5288 01420,3,Screw,Schraube,Ruuvi,Skruv,,,M8x35,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,14,504800800,5048 00800,5,Nut,Mutter,Mutteri,Mutter,,,M8,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,15,836129782,8361 29782,1,Shield plate,Schutzplatte,Suojalevy,Skyddsplatta,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,16,614105880,6141 05880,1,Oil seal,Öldichtung,Akselitiiviste,Axeltätning,,,S2,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,17,528801380,5288 01380,1,Screw,Schraube,Ruuvi,Skruv,,,M8x20,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,18,529801470,5298 01470,3,Screw,Schraube,Ruuvi,Skruv,,,M8x60,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,19,581804570,5818 04570,3,Screw,Schraube,Ruuvi,Skruv,,,M8x12,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,20,836136717,8361 36717,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,21,836129946,8361 29946,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,22,836120989,8361 20989,1,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161222.jpg,needs_review
+Sisu,3-15-53,GEAR HOUSING,23,640016016,6400 16016,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161222.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,1,836652468,8366 52468,1,Flywheel housing,Schw.radsgehäuse,Vauhtipyöräkotelo,Svänghjulskåpa,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,2,614500002,6145 00002,1,Oil seal,Öldichtung,Akselitiiviste,Axeltätning,,,S2,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,3,546801800,5468 01800,3,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,M10 x 25,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,4,500951000,5009 51000,6,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,5,504601000,5046 01000,3,Nut,Mutter,Mutteri,Mutter,,,M10,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,6,598359850,5983 59850,2,Pin,Splint,Sokka,Sprint,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,7,528902220,5289 02220,6,Screw,Schraube,Ruuvi,Skruv,,,M12 x 35,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,8,581705030,5817 05030,6,Screw,Schraube,Ruuvi,Skruv,,,M10 x 30,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,9,835328666,8353 28666,1,Flywheel,Schwungrad,Vauhtipyörä,Svänghjul,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,10,836117943,8361 17943,1,Gear rim,Zahnkreis,Hammaskehä,Kuggkrans,,,,yes,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,11,500951200,5009 51200,9,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,12,528702230,5287 02230,8,Screw,Schraube,Ruuvi,Skruv,,,160 Nm,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,13,640045126,6400 45126,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,14,836864069,8368 64069,1,Sensor,Geber,Anturi,Givare,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,15,581705440,5817 05440,2,Screw,Schraube,Ruuvi,Skruv,,,M12 x 35,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,16,836659527,8366 59527,1,Sleeve,Hülse,Holkki,Hylsa,,,,no,20261208_161227.jpg,needs_review
+Sisu,4-15-70,FLYWHEEL HOUSING,17,587116180,5871 16180,1,Thereaded nipple,Gedrehte Nippel,Kierreliitin,Gängnippel,,,,no,20261208_161227.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,1,836847352,8368 47352,1,Crankshaft,Kurbelwelle,Kampiakseli,Vevaxel,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,2,836655514,8366 55514,7,Main bearing,Hauptlager,Päälaakeri,Ramlager,,,*6,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,3,836119459,8361 19459,2,Thrust plate,Druckplatte,Painelevy,Tryckplatta,,,*6,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,4,603345110,6033 45110,1,Key,Keil,Kiila,Kil,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,5,,,6,Connecting rod,Pleuelstange,Kiertokanki,Vevstake,,,*6,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,6,836646271,8366 46271,6,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,7,836646204,8366 46204,12,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,8,836646205,8366 46205,12,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,9,836110552,8361 10552,6,Big-end bearing,Pleuellager,Kiertokangen laakeri,Vevstakslager,,,*6,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,10,836640073,8366 40073,6,Piston,Kolben,Mäntä,Kolv,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,11,,,6,Piston pin,Kolbenbolzen,Männäntappi,Kolvtapp,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,12,,,12,Circlip,Sicherungsring,Lukkorengas,Låsring,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,13,836640078,8366 40078,6,Piston ring set,Kolbenringsatz,Männänrengassarja,Kolvringssats,,,,yes,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,14,836119550,8361 19550,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,15,836122840,8361 22840,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,16,836129781,8361 29781,1,Ring,Ring,Rengas,Ring,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,17,836136271,8361 36271,1,Dust cover,Staubschutz,Pölysuoja,Dammskydd,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,18,836846463,8368 46463,1,Hub,Nabe,Napa,Nav,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,19,836846440,8368 46440,1,V-belt pulley,Keilriemenrad,Kiilahihnapyörä,Kilremskiva,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,20,836647310,8366 47310,1,Nut,Mutter,Mutteri,Mutter,,,,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,21,581804680,5818 04680,6,Screw,Schraube,Ruuvi,Skruv,,,M8x55,no,20261208_161236.jpg,needs_review
+Sisu,5-15-51,CRANKSHAFT,22,595953360,5959 53360,1,Pin,Splint,Sokka,Sprint,,,,no,20261208_161236.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836110552,8361 10552,,BIG END BEARING,PLEUELSTANGLAGER,KIERTOKANGEN LAAKERI,VEVSTAKSLAGER,,,"std.; 67,981...68,000",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836112762,8361 12762,,BIG END BEARING,PLEUELSTANGLAGER,KIERTOKANGEN LAAKERI,VEVSTAKSLAGER,,,"0,25 mm; 67,731...67,750",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836112763,8361 12763,,BIG END BEARING,PLEUELSTANGLAGER,KIERTOKANGEN LAAKERI,VEVSTAKSLAGER,,,"0,50 mm; 67,481...67,500",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836112765,8361 12765,,BIG END BEARING,PLEUELSTANGLAGER,KIERTOKANGEN LAAKERI,VEVSTAKSLAGER,,,"1,00 mm; 66,981...67,000",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836112767,8361 12767,,BIG END BEARING,PLEUELSTANGLAGER,KIERTOKANGEN LAAKERI,VEVSTAKSLAGER,,,"1,50 mm; 66,481...66,500",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836655514,8366 55514,,MAIN BEARING,KURBELWELLENLAGER,PÄÄLAAKERI,RAMLAGER,,,"std.; 84,985...85,020",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836655536,8366 55536,,MAIN BEARING,KURBELWELLENLAGER,PÄÄLAAKERI,RAMLAGER,,,"0,25 mm; 84,735...84,770",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836655537,8366 55537,,MAIN BEARING,KURBELWELLENLAGER,PÄÄLAAKERI,RAMLAGER,,,"0,50 mm; 84,485...84,520",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836655538,8366 55538,,MAIN BEARING,KURBELWELLENLAGER,PÄÄLAAKERI,RAMLAGER,,,"1,00 mm; 83,985...84,020",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836655539,8366 55539,,MAIN BEARING,KURBELWELLENLAGER,PÄÄLAAKERI,RAMLAGER,,,"1,50 mm; 83,485...83,520",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836119459,8361 19459,,THRUST WASHER,DRUCKPLATTE,PAINELEVY,TRYCKSKIVA,,,std.,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836120332,8361 20332,,THRUST WASHER,DRUCKPLATTE,PAINELEVY,TRYCKSKIVA,,,"0,1 mm",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836120333,8361 20333,,THRUST WASHER,DRUCKPLATTE,PAINELEVY,TRYCKSKIVA,,,"0,2 mm",no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836647460,8366 47460,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2150-2169 g; X,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652104,8366 52104,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2170-2189 g; A,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652105,8366 52105,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2190-2209 g; B,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652106,8366 52106,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2210-2229 g; C,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652107,8366 52107,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2230-2249 g; D,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652108,8366 52108,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2250-2269 g; E,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652109,8366 52109,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2270-2289 g; H,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652110,8366 52110,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2290-2309 g; I,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652111,8366 52111,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2310-2329 g; J,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652112,8366 52112,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2330-2349 g; K,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652113,8366 52113,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2350-2369 g; L,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652114,8366 52114,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2370-2389 g; M,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652115,8366 52115,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2390-2409 g; N,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652116,8366 52116,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2410-2429 g; O,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652117,8366 52117,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2430-2449 g; P,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652118,8366 52118,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2450-2469 g; R,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652119,8366 52119,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2470-2489 g; S,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652120,8366 52120,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2490-2509 g; T,no,20261208_161245.jpg,needs_review
+Sisu,6-15-1YP,BIG END BEARING / MAIN BEARING / THRUST WASHER / CONNECTING ROD,,836652121,8366 52121,,CONNECTING ROD,PLEUELSTANGE,KIERTOKANKI,VEVSTAKE,,,2510-2529 g; U,no,20261208_161245.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,,836655911,8366 55911,2,Valve mechanism,Ventilgestänge,Venttiilivivusto,Ventilmekanism,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,1,836655873,8366 55873,12,Valve lever,Ventilhebel,Venttiilivipu,Vipparm,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,2,512861000,5128 61000,12,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,3,836655866,8366 55866,12,Adjusting screw,Einstell.schraube,Säätöruuvi,Justerskruv,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,4,836655899,8366 55899,4,Plug,Stopfen,Tulppa,Plugg,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,5,836655869,8366 55869,6,Bracket,Gestell,Teline,Konsol,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,6,836655884,8366 55884,4,Spring,Feder,Jousi,Fjäder,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,7,836655870,8366 55870,2,Shaft,Achse,Akseli,Axel,,,,yes,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,8,836655406,8366 55406,4,Nut,Mutter,Mutteri,Mutter,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,9,836655867,8366 55867,12,Push rod,Stoßstange,Työntötanko,Tryckstång,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,10,836014264,8360 14264,12,Valve tappet,Ventilstoß,Työnnin,Ventillyftare,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,11,836846376,8368 46376,1,Camshaft,Nockenwelle,Nokka-akseli,Kamaxel,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,12,603305760,6033 05760,1,Key,Keil,Kiila,Kil,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,13,836646389,8366 46389,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,14,836646382,8366 46382,24,Valve cotter,Ventilkeil,Lukkokartio,Låskon,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,15,836646381,8366 46381,12,Spring plate,Federteller,Jousilautanen,Fjädertallrik,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,16,836646380,8366 46380,12,Spring,Feder,Jousi,Fjäder,,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,17,836646357,8366 46357,6,Exhaust valve,Auspuffventil,Poistoventtiili,"Ventil, avgas",,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,18,836646356,8366 46356,6,Intake valve,Einlaßventil,Imuventtiili,"Ventil, insug",,,,no,20261208_161251.jpg,needs_review
+Sisu,8-15-53,VALVE MECHANISM,19,529801910,5298 01910,2,Screw,Schraube,Ruuvi,Skruv,,,M10 x 80,no,20261208_161251.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,1,836655379,8366 55379,2,Cylinder head,Zylinderkopf,Sylinterinkansi,Cylinderlock,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,2,836647601,8366 47601,12,Valve quide,Ventilsteuer,Venttiiliohjain,Ventilstyrning,,,,yes,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,3,836647600,8366 47600,6,Valve seat,Ventilsitz,Venttiili-istukka,Ventilsäte,,,Exhaust,yes,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,4,836647942,8366 47942,10,Plug,Stopfen,Tulppa,Plugg,,,,yes,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,5,640016045,6400 16045,2,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,6,836859104,8368 59104,30,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,7,836664155,8366 64155,2,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,8,640325018,6403 25018,2,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,9,615881822,6158 81822,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,10,836640252,8366 40252,2,Lifteye,Hebeauge,Nostokorvake,Lyftögla,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,11,836647835,8366 47835,2,Nut,Mutter,Mutteri,Mutter,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,12,546901435,5469 01435,12,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,13,546801900,5468 01900,4,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,M10x75,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,14,895959140,8959 59140,2,Pin,Splint,Sokka,Sprint,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,15,836859110,8368 59110,4,Nut,Mutter,Mutteri,Mutter,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,16,836859109,8368 59109,4,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,,no,20261208_161258.jpg,needs_review
+Sisu,9-15-52,CYLINDER HEAD,17,836640853,8366 40853,2,Cylinder head,Zylinderkopf,Sylinterinkansi,Cylinderlock,,,,no,20261208_161258.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,1,836847528,8368 47528,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,2,836646360,8366 46360,2,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,3,528801780,5288 01780,4,Screw,Schraube,Ruuvi,Skruv,,,M10x20,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,4,836119855,8361 19855,4,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,5,836012841,8360 12841,4,Rubber washer,Gummischeibe,Kumilaatta,Gummibricka,,,S1,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,6,835336896,8353 36896,1,Rubber pipe,Gummirohr,Kumiputki,Gummirör,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,7,602088532,6020 88532,2,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,8,836852391,8368 52391,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,9,836330739,8363 30739,1,Breather,Entlüfter,Huohotin,Luftningsventil,,,,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,10,614603630,6146 03630,1,O-ring,O-ring,O-rengas,O-ring,,,S1,no,20261208_161304.jpg,needs_review
+Sisu,10-15-53,VALVE COVER,11,836659697,8366 59697,1,Cap,Deckel,Korkki,Lock,,,,no,20261208_161304.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,1,836347308,8363 47308,1,Oil sump,Ölwanne,Öljypohja,Oljesump,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,2,836322538,8363 22538,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,3,581804600,5818 04600,4,Screw,Schraube,Ruuvi,Skruv,,,M8 x 20,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,4,500950800,5009 50800,4,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,5,581805000,5818 05000,24,Screw,Schraube,Ruuvi,Skruv,,,M10 x 20,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,6,500951000,5009 51000,24,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,7,615882227,6158 82227,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,8,640045022,6400 45022,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,9,836338637,8363 38637,1,Dipstick,Meßtab,Mittatikku,Mätsticka,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,10,836655492,8366 55492,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,11,615881622,6158 81622,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,,836662130,8366 62130,1,Control valve,Regelventil,Säätöventtiili,Regleringsventil,,,,no,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,12,836659521,8366 59521,1,Valve seat,Ventilsitz,Venttiili-istukka,Ventilsäte,,,,yes,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,13,836659522,8366 59522,1,Valve,Ventil,Venttiili,Ventil,,,,yes,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,14,836864056,8368 64056,1,Spring,Feder,Jousi,Fjäder,,,,yes,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,15,836322190,8363 22190,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,yes,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,16,836659524,8366 59524,1,Cover,Deckel,Kansi,Lock,,,,yes,20261208_161310.jpg,needs_review
+Sisu,12-15-52,OIL SUMP,17,528801380,5288 01380,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 20,yes,20261208_161310.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,,836855300,8368 55300,1,Oil pump,Ölpumpe,Öljypumppu,Oljepump,,,,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,1,504861000,5048 61000,1,Nut,Mutter,Mutteri,Mutter,,,M10 x 1,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,2,836122910,8361 22910,1,Washer,Scheibe,Aluslevy,Bricka,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,3,836338667,8363 38667,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,4,836338186,8363 38186,1,Frame,Rahmen,Runko,Ram,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,5,836322909,8363 22909,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,6,836322906,8363 22906,1,Shaft,Achse,Akseli,Axel,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,7,528801380,5288 01380,4,Screw,Schraube,Ruuvi,Skruv,,,M8 x 20,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,8,836338182,8363 38182,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,9,836338180,8363 38180,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,10,836322909,8363 22909,2,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,11,836338188,8363 38188,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,12,836855297,8368 55297,1,Cover,Deckel,Kansi,Lock,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,13,836322909,8363 22909,1,Bushing,Buchse,Laakeriholkki,Lagerhylsa,,,,yes,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,14,836007871,8360 07871,x,Spacing plate,Zwischenplatte,Välilevy,Mellanlägg,,,,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,15,581805050,5818 05050,2,Screw,Schraube,Ruuvi,Skruv,,,M10 x 40,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,16,836008449,8360 08449,2,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,17,836859666,8368 59666,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,18,836338201,8363 38201,1,Gasket,Dichtung,Tiiviste,Tätning,,,S2,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,19,836855674,8368 55674,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,20,581804600,5818 04600,6,Screw,Schraube,Ruuvi,Skruv,,,M8 x 20,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,21,528801360,5288 01360,1,Screw,Schraube,Ruuvi,Skruv,,,M8 x 16,no,20261208_161317.jpg,needs_review
+Sisu,13-15-57,OIL PUMP,22,500150840,5001 50840,1,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161317.jpg,needs_review
+Sisu,6,To the User,1,836639956,8366 39956,1,Injector,Zerstäuber,Sumutin,Spridare,,,240 bar,no,20261208_161340.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,1,836647133,8366 47133,1,Oil filter,Ölfilter,Öljynsuodatin,Oljefilter,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,2,836129315,8361 29315,1,Oil cooler,Ölkühler,Öljyn jäähdytin,Olje kylare,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,3,835331586,8353 31586,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,4,836131366,8361 31366,1,Plug,Stopfen,Tulppa,Plugg,,,,yes,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,5,836647405,8366 47405,1,Thereaded nipple,Gedrehte Nippel,Kierreliitin,Gängnippel,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,6,602079516,6020 79516,4,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,7,836747124,8367 47124,1,Rubber bend,Krümmer aus Gummi,Kumikäyrä,Gummikrök,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,8,836847929,8368 47929,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,9,836129978,8361 29978,1,Rubber pipe,Gummirohr,Kumiputki,Gummirör,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,10,602074615,6020 74615,1,Band,Binde,Side,Band,,,,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,11,529801480,5298 01480,1,Screw,Schraube,Ruuvi,Skruv,,,M8 x 65,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,12,615881822,6158 81822,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161428.jpg,needs_review
+Sisu,15-15-52,OIL COOLER,13,640435015,6404 35015,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161428.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,1,836083255,8360 83255,1,Pump,Pumpe,Pumppu,Pump,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,2,641116010,6411 16010,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,3,836652538,8366 52538,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,4,504800800,5048 00800,2,Nut,Mutter,Mutteri,Mutter,,,M8,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,5,836328462,8363 28462,1,Bracket,Gestell,Teline,Konsol,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,6,528801380,5288 01380,2,Screw,Schraube,Ruuvi,Skruv,,,M8x20,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,7,836328464,8363 28464,1,Strap,Schelle,Kiinnitysvyö,Spännband,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,8,615881620,6158 81620,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,9,640435012,6404 35012,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,10,581705030,5817 05030,2,Screw,Schraube,Ruuvi,Skruv,,,M10x30,no,20261208_161436.jpg,needs_review
+Sisu,16-15-50,OIL PUMP,11,836328248,8363 28248,2,Intermedeate piece,Zwischenstück,Välipala,Mellanstycke,,,,no,20261208_161436.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,1,836854659,8368 54659,1,Injection pump,Einspritzpumpen,Ruiskutuspumppu,Insprutningspump,,,/EO,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,2,504611400,5046 11400,1,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,3,500451400,5004 51400,1,Washer,Scheibe,Aluslevy,Bricka,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,4,603305540,6033 05540,1,Key,Keil,Kiila,Kil,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,5,614607930,6146 07930,1,O-ring,O-ring,O-rengas,O-ring,,,S2,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,6,835331517,8353 31517,1,Gasket,Dichtung,Tiiviste,Tätning,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,7,836340805,8363 40805,1,Gasket,Dichtung,Tiiviste,Tätning,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,8,656703011,6567 03011,1,Regulator,Regler,Säädin,Regulator,,,,yes,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,9,835338220,8353 38220,1,Gear,Zahnrad,Hammaspyörä,Kugghjul,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,10,546801815,5468 01815,4,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,M10 x 30,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,11,500151050,5001 51050,4,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,12,504601000,5046 01000,4,Nut,Mutter,Mutteri,Mutter,,,M10,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,13,615571014,6155 71014,3,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,14,835346666,8353 46666,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,15,640435006,6404 35006,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,16,641086006,6410 86006,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,17,615881420,6158 81420,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,18,836330959,8363 30959,1,Valve,Ventil,Venttiili,Ventil,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,19,615881418,6158 81418,4,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,20,640255210,6402 55210,2,Pipe,Rohr,Putki,Rör,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,21,835336944,8353 36944,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,22,615870610,6158 70610,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,23,835331289,8353 31289,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,24,640435010,6404 35010,1,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,25,656703025,6567 03025,1,Regulator,Regler,Säädin,Regulator,,,5131,no,20261208_161454.jpg,needs_review
+Sisu,18-15-77,INJECTION PUMP,26,656703062,6567 03062,1,Connection,Anschluß,Liitin,Anslutning,,,,no,20261208_161454.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,,835340017,8353 40017,1,Feed pump,Förderpumpe,Siirtopumppu,Inmatningspump,,,,no,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,1,835339884,8353 39884,1,Hand pump,Handpumpe,Käsipumppu,Handpump,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,2,835340971,8353 40971,1,Union,Verbindung,Liitin,Nippel,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,3,615881620,6158 81620,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,4,835340972,8353 40972,1,O-ring,O-ring,O-rengas,O-ring,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,5,835340019,8353 40019,1,Thereaded nipple,Gedrehte Nippel,Kierreliitin,Gängnippel,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,6,835339874,8353 39874,1,Lifting lever,Hebel,Nostin,Lyftare,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,7,836139015,8361 39015,1,O-ring,O-ring,O-rengas,O-ring,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,8,835339875,8353 39875,1,Tappet housing,Hebergehäuse,Nostinrunko,Lyftarehus,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,9,835339876,8353 39876,1,O-ring,O-ring,O-rengas,O-ring,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,10,835339877,8353 39877,1,Piston,Kolben,Mäntä,Kolv,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,11,835339882,8353 39882,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,12,835339880,8353 39880,1,Valve,Ventil,Venttiili,Ventil,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,13,835339878,8353 39878,1,Spring,Feder,Jousi,Fjäder,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,14,835339879,8353 39879,2,Spring plate,Federteller,Jousilautanen,Fjädertallrik,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,15,,,1,Frame,Rahmen,Runko,Ram,,,,yes,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,16,836329194,8363 29194,1,Gasket,Dichtung,Tiiviste,Tätning,,,,no,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,17,500450602,5004 50602,3,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161500.jpg,needs_review
+Sisu,20-15-10,FEED PUMP,18,504600602,5046 00602,3,Nut,Mutter,Mutteri,Mutter,,,M6,no,20261208_161500.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,1,836639956,8366 39956,6,Injector,Zerstäuber,Sumutin,Spridare,,,*22,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,2,835331103,8353 31103,6,Clamp,Klammer,Pidin,Klämma,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,3,504800800,5048 00800,12,Nut,Mutter,Mutteri,Mutter,,,M8,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,4,836652170,8366 52170,6,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,5,835336276,8353 36276,6,Rubber ring,Gummiring,Kumirengas,Gummiring,,,S1,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,6,899901495,8999 01495,6,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,,836852420,8368 52420,1,Delivery pipe assy,Einspritzrohrsatz,Ruiskutusputkisarja,Tryckrörserie,,,,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,7,836852421,8368 52421,1,"Delivery pipe, 1-cyl.","Druckrohr, 1-Zylinder","PA-putki, 1-sylinteri","Tryckrör, 1-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,8,836852422,8368 52422,1,"Delivery pipe, 2-cyl.","Druckrohr, 2-Zylinder","PA-putki, 2-sylinteri","Tryckrör, 2-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,9,836852423,8368 52423,1,"Delivery pipe, 3-cyl.","Druckrohr, 3-Zylinder","PA-putki, 3-sylinteri","Tryckrör, 3-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,10,836324442,8363 24442,4,Rubber plate,Gummiplatte,Kumilevy,Gummiplatta,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,11,836324445,8363 24445,4,Band,Binde,Side,Band,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,12,504600502,5046 00502,2,Nut,Mutter,Mutteri,Mutter,,,M5,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,13,528800802,5288 00802,2,Screw,Schraube,Ruuvi,Skruv,,,M5 x 25,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,14,615571014,6155 71014,6,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,15,640435006,6404 35006,3,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,16,836438691,8364 38691,1,Plate,Platte,Laatta,Platta,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,,836852427,8368 52427,1,Delivery pipe assy,Einspritzrohrsatz,Ruiskutusputkisarja,Tryckrörserie,,,,no,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,17,836852424,8368 52424,1,"Delivery pipe, 4-cyl.","Druckrohr, 4-Zylinder","PA-putki, 4-sylinteri","Tryckrör, 4-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,18,836852425,8368 52425,1,"Delivery pipe, 5-cyl.","Druckrohr, 5-Zylinder","PA-putki, 5-sylinteri","Tryckrör, 5-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,19,836852426,8368 52426,1,"Delivery pipe, 6-cyl.","Druckrohr, 6-Zylinder","PA-putki, 6-sylinteri","Tryckrör, 6-sylinder",,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,20,836438691,8364 38691,1,Plate,Platte,Laatta,Platta,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,21,615571014,6155 71014,6,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,22,640435006,6404 35006,3,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,23,504600502,5046 00502,4,Nut,Mutter,Mutteri,Mutter,,,M5,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,24,528800802,5288 00802,4,Screw,Schraube,Ruuvi,Skruv,,,M5 x 25,yes,20261208_161507.jpg,needs_review
+Sisu,21-15-54,DELIVERY PIPES,25,836324445,8363 24445,8,Band,Binde,Side,Band,,,,yes,20261208_161507.jpg,needs_review
+Sisu,22-15-2,INJECTOR,1,836639956,8366 39956,1,Injector,Zerstäuber,Sumutin,Spridare,,,240 bar,no,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,2,836640104,8366 40104,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,00 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640105,8366 40105,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,05 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640106,8366 40106,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,10 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640107,8366 40107,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,15 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640108,8366 40108,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,20 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640109,8366 40109,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,25 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640110,8366 40110,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,30 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640111,8366 40111,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,35 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640112,8366 40112,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,40 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640113,8366 40113,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,45 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640114,8366 40114,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,50 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640115,8366 40115,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,55 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640116,8366 40116,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,60 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640117,8366 40117,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,65 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640118,8366 40118,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,70 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640119,8366 40119,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,75 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640120,8366 40120,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,80 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640121,8366 40121,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,85 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,,836640122,8366 40122,x,Adjusting plate,Einstellplatte,Asetuslevy,Inställningsplatta,,,"1,90 mm",yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,3,835331289,8353 31289,1,Screw,Schraube,Ruuvi,Skruv,,,,yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,4,615870610,6158 70610,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161514.jpg,needs_review
+Sisu,22-15-2,INJECTOR,5,836639957,8366 39957,1,Nozzle,Düse,Suutin,Munstycke,,,,yes,20261208_161514.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,1,835331958,8353 31958,1,Cover,Deckel,Kansi,Lock,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,2,835331343,8353 31343,2,Filter,Filter,Suodatin,Filter,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,3,835331344,8353 31344,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,yes,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,4,836852454,8368 52454,1,Bracket,Gestell,Teline,Konsol,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,5,529801520,5298 01520,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 85,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,6,504601200,5046 01200,2,Nut,Mutter,Mutteri,Mutter,,,M12,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,7,528802230,5288 02230,2,Screw,Schraube,Ruuvi,Skruv,,,M12 x 40,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,8,500951200,5009 51200,2,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,9,836119643,8361 19643,2,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,10,615881822,6158 81822,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,11,640435010,6404 35010,3,Screw,Schraube,Ruuvi,Skruv,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,12,615881418,6158 81418,6,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,13,836852455,8368 52455,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,14,836852456,8368 52456,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,15,836324445,8363 24445,2,Band,Binde,Side,Band,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,16,510600502,5106 00502,1,Nut,Mutter,Mutteri,Mutter,,,M5,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,17,528800802,5288 00802,1,Screw,Schraube,Ruuvi,Skruv,,,M5 x 25,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,18,641086010,6410 86010,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161519.jpg,needs_review
+Sisu,24-15-52,FUEL FILTER,19,615881420,6158 81420,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161519.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,1,836855367,8368 55367,1,Exhaust manifold,Auspuffkrümmer,Poistosarja,Avgasrör,,,,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,2,529801990,5298 01990,16,Screw,Schraube,Ruuvi,Skruv,,,M10 x 140,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,3,836847491,8368 47491,1,Intake manifold,Saugleitung,Imusarja,Insugningsrör,,,,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,4,836847496,8368 47496,2,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,5,529801510,5298 01510,7,Screw,Schraube,Ruuvi,Skruv,,,M8 x 80,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,6,529801562,5298 01562,1,Screw,Schraube,Ruuvi,Skruv,,,M8 x 110,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,7,529801470,5298 01470,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 60,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,8,836652365,8366 52365,2,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,9,529801530,5298 01530,4,Screw,Schraube,Ruuvi,Skruv,,,M8 x 90,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,10,640325021,6403 25021,2,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,11,615581317,6155 81317,2,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,12,615571014,6155 71014,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S1,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,13,640325110,6403 25110,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,14,836114958,8361 14958,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161529.jpg,needs_review
+Sisu,26-15-59,INLET AND EXHAUST MANIFOLD,15,546801800,5468 01800,4,Stud bolt,Stiftschraube,Vaarnaruuvi,Pinnskruv,,,M10 x 25,no,20261208_161529.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,1,836846365,8368 46365,1,Turbocharger,Turbolader,Ahdin,Turbokompressor,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,2,836316726,8363 16726,1,Gasket,Dichtung,Tiiviste,Tätning,,,S1,yes,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,3,836308344,8363 08344,1,Gasket,Dichtung,Tiiviste,Tätning,,,S1,yes,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,4,836324580,8363 24580,1,Gasket,Dichtung,Tiiviste,Tätning,,,S1,yes,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,5,528801380,5288 01380,4,Screw,Schraube,Ruuvi,Skruv,,,M8x20,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,6,521601000,5216 01000,4,Nut,Mutter,Mutteri,Mutter,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,7,641086012,6410 86012,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,8,615881620,6158 81620,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,S2,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,9,836852400,8368 52400,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,10,836852401,8368 52401,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,11,836647576,8366 47576,1,Rubber bend,Krümmer aus Gummi,Kumikäyrä,Gummikrök,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,12,602087528,6020 87528,2,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,13,836152196,8361 52196,1,Rubber pipe,Gummirohr,Kumiputki,Gummirör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,14,602061660,6020 61660,2,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,15,836324739,8363 24739,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,16,836847497,8368 47497,1,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,17,836324898,8363 24898,1,Rubber pipe,Gummirohr,Kumiputki,Gummirör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,18,836338985,8363 38985,1,Gasket,Dichtung,Tiiviste,Tätning,,,S1,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,19,602096595,6020 96595,2,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,20,836852388,8368 52388,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,21,528801400,5288 01400,10,Screw,Schraube,Ruuvi,Skruv,,,M8x25,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,22,500950800,5009 50800,4,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,23,640305012,6403 05012,1,Plug,Stopfen,Tulppa,Plugg,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,24,615881216,6158 81216,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,25,836852403,8368 52403,1,Shield,Schutz,Suojus,Skydd,,,,no,20261208_161537.jpg,needs_review
+Sisu,27-15-52,PIPING OF TURBO,26,836338984,8363 38984,1,Flange,Flansch,Laippa,Fläns,,,,no,20261208_161537.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,,836316038,8363 16038,1,Air filter,Luftfilter,Ilmansuodatin,Luftfilter,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,1,,,1,Housing,Gehäuse,Kotelo,Hus,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,2,836316408,8363 16408,1,Filter element,Filterelement,Suodinkenno,Filterpatron,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,3,510600802,5106 00802,1,Nut,Mutter,Mutteri,Mutter,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,4,836328768,8363 28768,1,End cover,Giebeldeckel,Päätykansi,Änblock,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,5,836015967,8360 15967,1,Washer,Scheibe,Aluslevy,Bricka,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,6,836328766,8363 28766,1,Cover,Deckel,Kansi,Lock,,,,yes,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,7,529801440,5298 01440,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 45,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,8,836324123,8363 24123,2,Strap,Schelle,Kiinnitysvyö,Spännband,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,9,504800800,5048 00800,2,Nut,Mutter,Mutteri,Mutter,,,M8,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,10,836852179,8368 52179,1,Bracket,Gestell,Teline,Konsol,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,11,835338114,8353 38114,1,Sleeve,Hülse,Holkki,Hylsa,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,12,836120989,8361 20989,2,Washer,Scheibe,Aluslevy,Bricka,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,13,529801572,5298 01572,2,Screw,Schraube,Ruuvi,Skruv,,,M8 x 120,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,14,504601200,5046 01200,2,Nut,Mutter,Mutteri,Mutter,,,M12,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,15,886386160,8863 86160,1,Cap,Deckel,Sadehattu,Huv,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,16,602097112,6020 97112,1,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,17,836324782,8363 24782,1,Rubber bend,Krümmer aus Gummi,Kumikäyrä,Gummikrök,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,18,602096595,6020 96595,2,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,19,836852390,8368 52390,1,Pipe,Rohr,Putki,Rör,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,20,836117536,8361 17536,1,Rubber bend,Krümmer aus Gummi,Kumikäyrä,Gummikrök,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,21,602095585,6020 95585,1,Clamp,Binder,Kiristysvyö,Klämma,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,22,835346179,8353 46179,1,Union,Verbindung,Liitin,Nippel,,,,no,20261208_161546.jpg,needs_review
+Sisu,29-15-52,AIR FILTER,23,615881822,6158 81822,1,Seal ring,Dichtring,Tiivisterengas,Tätningsring,,,,no,20261208_161546.jpg,needs_review
+Sisu,30-15-64,ENGINE HEATER,1,836847596,8368 47596,1,Engine heater,Motorheizung,Moottorilämmitin,Motorvärmare,,,1100W,no,20261208_161552.jpg,needs_review
+Sisu,30-15-64,ENGINE HEATER,2,836130742,8361 30742,1,Cable,Kabel,Kaapeli,Kabel,,,l=2000,no,20261208_161552.jpg,needs_review
+Sisu,30-15-64,ENGINE HEATER,3,835340079,8353 40079,1,Lock,Schloß,Lukko,Lås,,,,no,20261208_161552.jpg,needs_review
+Sisu,30-15-64,ENGINE HEATER,4,835330707,8353 30707,1,Wire,Leitung,Johdin,Ledning,,,l=2500,no,20261208_161552.jpg,needs_review
+Sisu,30-15-64,ENGINE HEATER,,835330708,8353 30708,1,Wire,Leitung,Johdin,Ledning,,,l=5000,no,20261208_161552.jpg,needs_review
