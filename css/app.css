@@ -208,3 +208,9 @@ table.parts.mini { font-size: .84rem; } table.parts.mini td { padding: 6px 4px; 
 .instpanel .inststeps { margin: 6px 0; }
 .instpanel ol { margin: 4px 0 6px; padding-left: 22px; }
 .instpanel li { margin: 3px 0; }
+/* v0.6.3 Stuur naar Yuki */
+.sendbtn { width: 100%; min-height: 60px; font-size: 1.15rem; margin: 8px 0; background: var(--acc); border-color: var(--acc); color: #1a1200; font-weight: 700; }
+.expcount { font-size: 1.2rem; margin: 8px 0; }
+.expbtns { display: flex; gap: 8px; } .expbtns .btn { flex: 1; }
+.expstatus { min-height: 1.2em; font-weight: 600; margin: 8px 0; }
+.exptext { width: 100%; box-sizing: border-box; min-height: 320px; font: 0.8rem/1.35 ui-monospace, Menlo, Consolas, monospace; padding: 8px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }

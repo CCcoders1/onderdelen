@@ -1,5 +1,5 @@
-// Onderdelen – Amadeus Aquamarijn. Versie 0.6.2 (0.6.1 + knop 'Zet als app op je telefoon' op Start; 0.6.1 = 0.6.0 + beschrijving naast het nummer bij Geen match; 0.6.0 = 0.5.0 + OK en getypt nummer bewaren voor later nalopen bij Matching, alleen in localStorage; 0.5.0 = 0.4.0 + gedrukte onderdeelregels onder elke boekpagina; 0.4.0 = 0.3.0 + home-zoeken, fotomuur, matching in tegels/één item per keer, Deutz-index zonder open kruisverwijzing): Sisu- en Deutz-catalogus, boek + index, zoekbare inventarisfoto's, matchingmenu (PROEF: kandidaten, niets gekoppeld, geen voorraad).
-const VERSION = '0.6.2';
+// Onderdelen – Amadeus Aquamarijn. Versie 0.6.3 (0.6.2 + knop 'Stuur naar Yuki' (export van bewaarde keuzes, alleen lezen); 0.6.2 = 0.6.1 + knop 'Zet als app op je telefoon' op Start; 0.6.1 = 0.6.0 + beschrijving naast het nummer bij Geen match; 0.6.0 = 0.5.0 + OK en getypt nummer bewaren voor later nalopen bij Matching, alleen in localStorage; 0.5.0 = 0.4.0 + gedrukte onderdeelregels onder elke boekpagina; 0.4.0 = 0.3.0 + home-zoeken, fotomuur, matching in tegels/één item per keer, Deutz-index zonder open kruisverwijzing): Sisu- en Deutz-catalogus, boek + index, zoekbare inventarisfoto's, matchingmenu (PROEF: kandidaten, niets gekoppeld, geen voorraad).
+const VERSION = '0.6.3';
 const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enc = encodeURIComponent;
@@ -138,6 +138,89 @@ document.addEventListener('click', async (e) => {
   if (st === 'steps') { installStepsOpen = !installStepsOpen; installRefresh(); }
 });
 
+// --- v0.6.3 "Stuur naar Yuki": export van Rio's bewaarde keuzes (onderdelen.match-recheck.v1 en onderdelen.review-test.v1) als één JSON-tekst.
+// ALLEEN LEZEN: leest localStorage, schrijft, wist of verandert nooit iets. Koppelt niets, telt niets als voorraad.
+let RVT = null; // review-test.json (om controle-items aan een foto te koppelen); wordt bij het openen van de app geladen
+fetch('data/review-test.json').then((r) => r.ok ? r.json() : null).then((j) => { RVT = j; if (/^#\/export/.test(location.hash)) route(); }).catch(() => {});
+let exportBack = '#/', exportStatus = { share: '', copy: '' }, exportCache = null; // exportCache: de tekst die bij de tik is gemaakt (gedeeld/gekopieerd), zodat het tekstvak exact dezelfde tekst toont
+const sendBtn = (where) => '<button class="btn big sendbtn" type="button" data-send="yuki" data-testid="send-yuki-' + where + '">📤 Stuur naar Yuki</button>';
+const rawGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+function parseStored(raw) { if (raw == null) return { present: false, value: null }; try { return { present: true, value: JSON.parse(raw) }; } catch (e) { return { present: true, value: undefined, unparsed: raw }; } }
+function buildExport() {
+  const rawR = rawGet(RECHECK_KEY), rawV = rawGet(REVIEW_KEY);
+  const pr = parseStored(rawR), pv = parseStored(rawV);
+  const entries = []; let nOk = 0, nTyped = 0, nRev = 0;
+  const isObj = (o) => o && typeof o === 'object' && !Array.isArray(o);
+  if (isObj(pr.value)) {
+    Object.keys(pr.value).forEach((id) => {
+      const r = pr.value[id]; const y = MT.find((z) => z.id === id);
+      const e = { source_key: RECHECK_KEY, item_id: id, photo: y ? y.photo : null, trial_group: y ? y.group : null };
+      if (isObj(r)) { if (r.ok) { e.ok = r.ok; nOk++; } if (r.typed) { e.typed = r.typed; if (rcNum(r.typed) || rcDesc(r.typed)) nTyped++; } }
+      e.saved = r; // ruwe opgeslagen waarde, ongewijzigd
+      entries.push(e);
+    });
+  } else if (pr.present) entries.push({ source_key: RECHECK_KEY, item_id: null, photo: null, trial_group: null, saved: pr.unparsed !== undefined ? pr.unparsed : pr.value });
+  const rvItems = (RVT && RVT.items) || [];
+  if (isObj(pv.value)) {
+    Object.keys(pv.value).forEach((id) => {
+      const r = pv.value[id]; const it = rvItems.find((z) => z.id === id);
+      const photo = it ? it.inventory_file : null; const y = photo ? MT.find((z) => z.photo === photo) : null;
+      entries.push({ source_key: REVIEW_KEY, item_id: id, photo, trial_group: y ? y.group : null, matching_item_id: y ? y.id : null, saved: r });
+      nRev++;
+    });
+  } else if (pv.present) { entries.push({ source_key: REVIEW_KEY, item_id: null, photo: null, trial_group: null, saved: pv.unparsed !== undefined ? pv.unparsed : pv.value }); nRev++; }
+  const obj = {
+    export: 'onderdelen-bewaarde-keuzes', app: 'Onderdelen – Amadeus Aquamarijn', app_version: VERSION, exported_at: new Date().toISOString(),
+    note: 'Alleen gelezen uit de opslag van deze telefoon. Niets gewist of veranderd. Bewaard voor controle: niet bevestigd, niets gekoppeld, geen voorraad.',
+    counts: { ok: nOk, number_or_description: nTyped, review_test: nRev, total_entries: entries.length },
+    keys_present: { [RECHECK_KEY]: pr.present, [REVIEW_KEY]: pv.present },
+    entries,
+  };
+  let line = nOk + ' OK · ' + nTyped + ' nummer/beschrijving';
+  if (nRev) line += ' · ' + nRev + ' controle (test)';
+  return { text: JSON.stringify(obj, null, 2), line, total: entries.length };
+}
+function tryShare(text) {
+  if (!(navigator.share)) { exportStatus.share = 'Delen kan niet in deze browser. Gebruik Kopieer of het tekstvak.'; return; }
+  try {
+    const p = navigator.share({ title: 'Onderdelen – bewaarde keuzes voor Yuki', text });
+    if (p && p.then) p.then(() => { exportStatus.share = 'Gedeeld.'; updateExportStatus(); }, () => { exportStatus.share = 'Delen geannuleerd of niet gelukt. De tekst staat hieronder.'; updateExportStatus(); });
+  } catch (e) { exportStatus.share = 'Delen niet gelukt. De tekst staat hieronder.'; }
+}
+function tryCopy(text, done) {
+  const fallback = () => { let ok = false; try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) { ok = false; } return ok; };
+  const fin = (ok) => { exportStatus.copy = ok ? 'Gekopieerd naar het klembord.' : 'Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer zelf.'; updateExportStatus(); if (done) done(ok); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => fin(true), () => fin(fallback()));
+    else fin(fallback());
+  } catch (e) { fin(fallback()); }
+}
+function updateExportStatus() { const el = document.querySelector('[data-testid=export-status]'); if (el) el.textContent = [exportStatus.copy, exportStatus.share].filter(Boolean).join(' '); }
+function exportScreen() {
+  const b = exportCache || buildExport();
+  return top('📤 Stuur naar Yuki', 'Bewaarde keuzes · alleen gelezen', exportBack) +
+    '<p class="expcount" data-testid="export-count"><b>' + esc(b.line) + '</b></p>' +
+    '<p class="hint">Dit is de tekst om naar Yuki te sturen. Je opgeslagen keuzes blijven gewoon op deze telefoon staan; er wordt niets gewist of veranderd.</p>' +
+    '<div class="row expbtns"><button class="btn big primary" type="button" data-send="copy" data-testid="export-copy">📋 Kopieer</button>' + (navigator.share ? '<button class="btn big" type="button" data-send="share" data-testid="export-share">📤 Delen…</button>' : '') + '</div>' +
+    '<p class="expstatus" data-testid="export-status" role="status">' + esc([exportStatus.copy, exportStatus.share].filter(Boolean).join(' ')) + '</p>' +
+    '<textarea class="exptext" data-testid="export-text" readonly spellcheck="false" aria-label="Export als JSON">' + esc(b.text) + '</textarea>' +
+    '<p class="hint">Lukt kopiëren niet: tik in het vak, kies alles en kopieer.</p>';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-send]'); if (!b) return;
+  const a = b.dataset.send;
+  if (a === 'yuki') {
+    const built = buildExport(); exportCache = built; exportStatus = { share: '', copy: '' };
+    exportBack = /^#\/export/.test(location.hash) ? '#/' : (location.hash || '#/');
+    tryShare(built.text); tryCopy(built.text);
+    if (location.hash === '#/export') route(); else location.hash = '#/export';
+    return;
+  }
+  const ta = document.querySelector('[data-testid=export-text]'); if (!ta) return;
+  if (a === 'copy') tryCopy(ta.value);
+  else if (a === 'share') { exportStatus.share = ''; tryShare(ta.value); updateExportStatus(); }
+});
+
 function placeholderJobs(machine) {
   return '<div class="card placeholder"><h2>🧰 Klussen' + (machine ? ' – ' + esc(machine) : '') + '</h2>' +
     '<p class="muted">Nog geen klussen ingesteld.</p>' +
@@ -226,7 +309,7 @@ const screens = {
     return top('Onderdelen', 'Amadeus Aquamarijn') +
       '<input class="search hq" type="search" autocomplete="off" placeholder="Zoek in alles: nummer of naam…" value="' + esc(hq) + '" data-testid="home-search" aria-label="Zoek in Sisu, Deutz en inventarisfoto\'s">' +
       '<div class="hres" data-testid="home-results">' + homeResults(hq) + '</div><div class="hrest"' + (hq ? ' style="display:none"' : '') + '>' +
-      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; er wordt geen voorraad aan boord getoond.</span></div>' + installHtml() +
+      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; er wordt geen voorraad aan boord getoond.</span></div>' + installHtml() + sendBtn('start') +
       '<h3 class="sec">Machines</h3>' +
       MACHINES.map((m) => '<a class="card tap mcard" href="#/index/' + m.id + '" style="color:inherit;text-decoration:none"><div class="ico">' + m.ico + '</div><div class="txt"><h2>' + m.name + '</h2><div class="muted small" data-testid="home-' + m.id + '">' +
         (m.id === 'sisu' ? BOOK.sections.length + ' secties · ' + PARTS.length + ' catalogusregels · alles nog needs_review' : DZ.sections.length + ' secties · ' + DZP.length + ' catalogusregels op ' + DZ.part_pages_count + ' pagina\'s · ' + DZ.pages.length + ' paginafoto\'s · alles nog needs_review') + '</div></div><div class="go">›</div></a>').join('') +
@@ -408,6 +491,7 @@ const screens = {
         '<div class="mtbanner" data-testid="match-banner"><b>PROEF – niet bevestigd, geen voorraad</b></div>' +
         '<div class="tiles" data-testid="mt-tiles">' + GKEYS.map((k) => { const G = MT_GROUPS[k]; const c = MT.filter((x) => x.group === k).length;
           return '<a class="tile g-' + k + '" data-testid="mt-group-' + k + '" href="#/match/' + k + '"><span class="tn">' + c + '</span><span class="tt">' + G.t + '</span><span class="ts">' + (k === 'geen' ? 'ongekoppeld' : 'proef · niet bevestigd') + '</span></a>'; }).join('') + '</div>' +
+        sendBtn('match') +
         rcList() +
         '<details class="info" data-testid="mt-info"><summary>ⓘ Uitleg</summary><div>' +
           '<p>Uit matching-trial/trial-candidates.csv (9 dec). Niets is gekoppeld, geen machine toegewezen, niets telt als voorraad aan boord. Alle 113 inventarisfoto\'s blijven ongekoppeld.</p>' +
@@ -814,6 +898,7 @@ function route() {
   else if (a === 'onbekend' && b) html = screens.onbekendItem([b, c].filter(Boolean).join('/'));
   else if (a === 'onbekend') html = screens.onbekend();
   else if (a === 'klussen') html = screens.klussen();
+  else if (a === 'export') { html = exportScreen(); tab = 'home'; }
   else if (a === 'review') { $main.innerHTML = '<p class="loading">Laden…</p>'; document.querySelectorAll('#nav button').forEach((x) => x.classList.remove('on')); window.scrollTo(0, 0); showReview(); return; }
   else html = screens.home();
   $main.innerHTML = html; window.scrollTo(0, 0);

@@ -1,6 +1,6 @@
 // Service worker: app en gegevens offline (vooraf in de cache); foto's worden bij eerste keer bekijken bewaard.
-const VERSION = 'onderdelen-v0.6.2-installeerknop';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './js/app.js', './css/app.css?v=0.6.2', './js/app.js?v=0.6.2',
+const VERSION = 'onderdelen-v0.6.3-stuur-naar-yuki';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './js/app.js', './css/app.css?v=0.6.3', './js/app.js?v=0.6.3',
   './data/sisu/sisu-book.json', './data/sisu/sisu-parts.json', './data/inventaris.json', './data/review-test.json', './data/deutz/deutz-book.json', './data/deutz/deutz-parts.json', './data/inventaris-records.json', './data/matching-trial.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
