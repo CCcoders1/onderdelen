@@ -1,5 +1,5 @@
-// Onderdelen – Amadeus Aquamarijn. Versie 0.5.0 (0.4.0 + gedrukte onderdeelregels onder elke boekpagina; 0.4.0 = 0.3.0 + home-zoeken, fotomuur, matching in tegels/één item per keer, Deutz-index zonder open kruisverwijzing): Sisu- en Deutz-catalogus, boek + index, zoekbare inventarisfoto's, matchingmenu (PROEF: kandidaten, niets gekoppeld, geen voorraad).
-const VERSION = '0.5.0';
+// Onderdelen – Amadeus Aquamarijn. Versie 0.6.2 (0.6.1 + knop 'Zet als app op je telefoon' op Start; 0.6.1 = 0.6.0 + beschrijving naast het nummer bij Geen match; 0.6.0 = 0.5.0 + OK en getypt nummer bewaren voor later nalopen bij Matching, alleen in localStorage; 0.5.0 = 0.4.0 + gedrukte onderdeelregels onder elke boekpagina; 0.4.0 = 0.3.0 + home-zoeken, fotomuur, matching in tegels/één item per keer, Deutz-index zonder open kruisverwijzing): Sisu- en Deutz-catalogus, boek + index, zoekbare inventarisfoto's, matchingmenu (PROEF: kandidaten, niets gekoppeld, geen voorraad).
+const VERSION = '0.6.2';
 const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enc = encodeURIComponent;
@@ -27,6 +27,116 @@ const reviewTag = '<span class="tag review">needs_review · nog niet gecontrolee
 const pageLabel = (p) => p.page_code ? 'pagina ' + esc(p.page_code) : 'geen paginacode gedrukt';
 const sheetLabel = (sh) => sh.sheets_total > 1 ? 'Blad ' + sh.sheet_nr + ' van ' + sh.sheets_total + (sh.pos_range ? ' · pos ' + sh.pos_range[0] + '–' + sh.pos_range[1] : '') : 'Eén blad';
 const allSecRows = () => BOOK.sections.flatMap((s) => s.sheets.flatMap((sh) => sh.rows));
+
+// --- v0.6.0 Matching: "bewaard voor controle". Rio zet een OK of een zelf getypt nummer in een bewaarde stand; nalopen gebeurt later, na de hele lijst.
+// Bewaren schrijft ALLEEN naar localStorage (eigen sleutel, los van de controlekeuzes en van inventaris.json). Het start geen controle, zoekactie of match,
+// koppelt niets, wijzigt de groep van het item niet en telt niet als voorraad aan boord.
+const RECHECK_KEY = 'onderdelen.match-recheck.v1';
+const recheckAll = () => { try { const o = JSON.parse(localStorage.getItem(RECHECK_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+const recheckSave = (all) => { try { localStorage.setItem(RECHECK_KEY, JSON.stringify(all)); return true; } catch (e) { return false; } };
+const RC_FLAGS = { saved_for_recheck: true, confirmed: false, is_inventory_match: false, counts_as_stock: false };
+const rcWhen = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); };
+// v0.6.1: bij Geen match mag Rio een nummer EN/OF een beschrijving bewaren. Beschrijving staat naast het nummer in dezelfde 'typed' ({number, description, at}).
+// Een oude 0.6.0-opslag heeft alleen 'number' en blijft leesbaar (beschrijving = '').
+const rcNum = (t) => t && typeof t.number === 'string' ? t.number.trim() : '';
+const rcDesc = (t) => t && typeof t.description === 'string' ? t.description.trim() : '';
+const rcTypedLines = (t) => (rcNum(t) ? '<span class="rcline"><small>Nummer:</small> ' + esc(rcNum(t)) + '</span>' : '') + (rcDesc(t) ? '<span class="rcline"><small>Beschrijving:</small> ' + esc(rcDesc(t)) + '</span>' : '');
+const rcSavedBadge = (id) => { const r = recheckAll()[id]; if (!r) return ''; if (r.typed && (rcNum(r.typed) || rcDesc(r.typed))) return ' · ✎ ' + esc([rcNum(r.typed), rcDesc(r.typed)].filter(Boolean).join(' – ')); return r.ok ? ' · ✓ OK' : ''; };
+function rcBox(x) {
+  const r = recheckAll()[x.id] || {}, geen = x.group === 'geen';
+  let h = '<form class="rcbox ' + (geen ? 'rc-geen' : 'rc-ok') + '" data-testid="rc-box" data-rc-id="' + esc(x.id) + '" autocomplete="off">';
+  if (geen) {
+    const t = r.typed; const has = !!(rcNum(t) || rcDesc(t));
+    h += '<h3>✎ Wat denk je dat dit is?</h3>' +
+      '<label class="rclabel" for="rc-num">Nummer dat jij denkt (nog niet gecontroleerd)</label>' +
+      '<input id="rc-num" class="rcinput" data-testid="rc-input" type="text" inputmode="text" enterkeyhint="done" maxlength="40" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="bijv. 0110 0353" value="' + esc(rcNum(t)) + '">' +
+      '<label class="rclabel" for="rc-desc">Beschrijving die jij denkt (nog niet gecontroleerd)</label>' +
+      '<textarea id="rc-desc" class="rcinput rcdesc" data-testid="rc-desc" rows="2" maxlength="200" enterkeyhint="done" placeholder="bijv. pakking voor het oliefilter">' + esc(rcDesc(t)) + '</textarea>' +
+      '<p class="rcor">Een nummer, een beschrijving of allebei. Eén van de twee is genoeg.</p>' +
+      '<button class="btn big primary" type="submit" data-rc="num-save" data-testid="rc-save">' + (has ? '💾 Wijzigen – bewaar voor controle' : '💾 Bewaar voor controle') + '</button>';
+    if (has) h += '<div class="rcsaved" data-testid="rc-saved" role="status"><b>Bewaard voor controle</b>' + rcTypedLines(t) + '<span>Niet bevestigd · nog niet gecontroleerd · ' + esc(rcWhen(t.at)) + '</span></div>' +
+      '<button class="btn ghost" type="button" data-rc="num-clear" data-testid="rc-undo">↩ Nummer en beschrijving wissen</button>';
+  } else {
+    h += '<h3>✓ Klopt dit?</h3>';
+    if (r.ok) h += '<div class="rcsaved" data-testid="rc-saved" role="status"><b>✓ OK bewaard voor controle</b><span>Niet bevestigd · nog niet gecontroleerd · ' + esc(rcWhen(r.ok.at)) + '</span></div>' +
+      '<button class="btn big ghost" type="button" data-rc="ok-undo" data-testid="rc-undo">↩ Ongedaan maken</button>';
+    else h += '<p class="rcq">Denk je dat de catalogusregel hierboven bij deze foto hoort?</p>' +
+      '<button class="btn big ok" type="button" data-rc="ok-save" data-testid="rc-ok">✓ OK – bewaar voor controle</button>';
+  }
+  h += '<p class="rcnote" data-testid="rc-note">Wordt alleen op deze telefoon bewaard, voor later nalopen. Bewaren start nu <b>geen</b> controle, zoekactie of match. Er wordt niets gekoppeld en niets telt als voorraad aan boord.</p>' +
+    '<p class="rcmsg" data-testid="rc-msg" role="alert"></p></form>';
+  return h;
+}
+function rcList() {
+  const all = recheckAll(); const ids = Object.keys(all).filter((id) => MT.some((y) => y.id === id) && (all[id].ok || all[id].typed));
+  let h = '<details class="info" data-testid="rc-list"><summary>🗒 Bewaard voor controle (' + ids.length + ')</summary><div>';
+  if (!ids.length) return h + '<p class="hint">Nog niets bewaard. Een OK, zelf getypt nummer of beschrijving komt hier te staan, als bewaard voor later nalopen. Niet bevestigd, niets gekoppeld, geen voorraad.</p></div></details>';
+  h += '<p class="hint">Bewaard op deze telefoon, nog niet gecontroleerd. Niet bevestigd, niets gekoppeld, geen voorraad.</p><ul class="mtlist">' + ids.map((id) => { const y = MT.find((z) => z.id === id), r = all[id], bb = bigNum(INVR[y.photo] || {});
+    const hasT = r.typed && (rcNum(r.typed) || rcDesc(r.typed));
+    return '<li data-href="#/match/item/' + esc(id) + '"><img loading="lazy" src="data/inventaris-thumbs/' + enc(y.photo) + '" alt=""><div><b class="rclines">' + (hasT ? rcTypedLines(r.typed) : '✓ OK bewaard') + '</b><small>' + esc(id) + ' · ' + esc(GSHORT[y.group]) + (bb.n ? ' · label ' + esc(bb.n) : '') + '</small></div><span class="muted">›</span></li>'; }).join('') + '</ul></div></details>';
+  return h;
+}
+function rcRefresh(id) { const old = document.querySelector('.rcbox[data-rc-id="' + id + '"]'); const x = MT.find((y) => y.id === id); if (!old || !x) return null; const t = document.createElement('div'); t.innerHTML = rcBox(x); const nw = t.firstElementChild; old.replaceWith(nw); return nw; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rc]'); if (!b || b.dataset.rc === 'num-save') return;
+  const box = b.closest('.rcbox'); if (!box) return; e.preventDefault(); const id = box.dataset.rcId, all = recheckAll(), r = all[id] || {}; const a = b.dataset.rc;
+  if (a === 'ok-save') r.ok = Object.assign({ at: new Date().toISOString() }, RC_FLAGS);
+  else if (a === 'ok-undo') delete r.ok;
+  else if (a === 'num-clear') delete r.typed;
+  else return;
+  if (r.ok || r.typed) all[id] = r; else delete all[id];
+  const okk = recheckSave(all); const nb = rcRefresh(id);
+  if (!okk && nb) nb.querySelector('.rcmsg').textContent = 'Bewaren op deze telefoon lukt niet (opslag geblokkeerd). Niets is bewaard.';
+});
+document.addEventListener('submit', (e) => {
+  const box = e.target.closest && e.target.closest('.rcbox'); if (!box) return; e.preventDefault();
+  const id = box.dataset.rcId, inp = box.querySelector('.rcinput'); if (!inp) return;
+  const num = inp.value.replace(/\s+/g, ' ').trim();
+  const dinp = box.querySelector('[data-testid=rc-desc]'); const desc = dinp ? dinp.value.replace(/\s+/g, ' ').trim() : '';
+  const all = recheckAll(), r = all[id] || {};
+  if (!num && !desc) { box.querySelector('.rcmsg').textContent = 'Vul een nummer of een beschrijving in. Er is niets bewaard.'; inp.focus(); return; }
+  // Alleen localStorage. Start geen controle, zoekactie of match. Wissen gaat alleen via de wisknop.
+  r.typed = Object.assign({ number: num, description: desc, at: new Date().toISOString() }, RC_FLAGS);
+  if (r.ok || r.typed) all[id] = r; else delete all[id];
+  const okk = recheckSave(all); const nb = rcRefresh(id);
+  if (nb) { nb.querySelector('.rcmsg').textContent = okk ? '' : 'Bewaren op deze telefoon lukt niet (opslag geblokkeerd). Niets is bewaard.'; }
+});
+
+// --- v0.6.2 Start: knop "Zet als app op je telefoon". Gebruikt het installatievenster van Chrome (beforeinstallprompt) als dat er is.
+// Anders toont de knop korte stappen (Android Chrome / iPhone Safari). Al geïnstalleerd (standalone of na appinstalled): de knop zegt dat.
+// Verandert niets aan matching, opslag of inventarisgegevens.
+let installEvt = null, installDone = false, installStepsOpen = false;
+const isStandalone = () => { try { return (window.matchMedia && ['standalone', 'fullscreen', 'minimal-ui'].some((m) => window.matchMedia('(display-mode: ' + m + ')').matches)) || window.navigator.standalone === true; } catch (e) { return false; } };
+const installState = () => isStandalone() || installDone ? 'installed' : installEvt ? 'prompt' : 'steps';
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function installHtml() {
+  const st = installState(); let h = '<div class="instbox" data-testid="install-box" data-state="' + st + '">';
+  if (st === 'installed') return h + '<div class="btn big instdone" data-testid="install-installed" role="status">✓ Al geïnstalleerd op deze telefoon</div></div>';
+  h += '<button class="btn big primary instbtn" type="button" data-install="go" data-testid="install-btn">📲 Zet als app op je telefoon</button>';
+  if (st === 'steps' && installStepsOpen) {
+    const android = '<li>Tik rechtsboven op <b>⋮</b> (menu).</li><li>Tik op <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li><li>Bevestig met <b>Installeren</b> of <b>Toevoegen</b>.</li>';
+    const ios = '<li>Tik onderin op <b>Deel</b> (vierkant met pijl omhoog).</li><li>Kies <b>Zet op beginscherm</b>.</li><li>Tik op <b>Voeg toe</b>.</li>';
+    const A = '<div class="inststeps" data-testid="install-steps-android"><b>Android (Chrome)</b><ol>' + android + '</ol></div>';
+    const I = '<div class="inststeps" data-testid="install-steps-ios"><b>iPhone (Safari)</b><ol>' + ios + '</ol></div>';
+    h += '<div class="instpanel" data-testid="install-steps"><p class="instlead">Zo zet je hem op je beginscherm:</p>' + (isIOS() ? I + A : A + I) +
+      '<button class="btn ghost small" type="button" data-install="close" data-testid="install-steps-close">Sluiten</button></div>';
+  }
+  return h + '</div>';
+}
+function installRefresh() { const old = document.querySelector('[data-testid=install-box]'); if (!old) return; const t = document.createElement('div'); t.innerHTML = installHtml(); old.replaceWith(t.firstElementChild); }
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; installStepsOpen = false; installRefresh(); });
+window.addEventListener('appinstalled', () => { installEvt = null; installDone = true; installStepsOpen = false; installRefresh(); });
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-install]'); if (!b) return;
+  if (b.dataset.install === 'close') { installStepsOpen = false; installRefresh(); return; }
+  const st = installState();
+  if (st === 'prompt') {
+    const ev = installEvt; installEvt = null;
+    try { await ev.prompt(); const ch = await ev.userChoice; if (ch && ch.outcome === 'accepted') installDone = true; else installStepsOpen = true; } catch (x) { installStepsOpen = true; }
+    installRefresh(); return;
+  }
+  if (st === 'steps') { installStepsOpen = !installStepsOpen; installRefresh(); }
+});
 
 function placeholderJobs(machine) {
   return '<div class="card placeholder"><h2>🧰 Klussen' + (machine ? ' – ' + esc(machine) : '') + '</h2>' +
@@ -116,7 +226,7 @@ const screens = {
     return top('Onderdelen', 'Amadeus Aquamarijn') +
       '<input class="search hq" type="search" autocomplete="off" placeholder="Zoek in alles: nummer of naam…" value="' + esc(hq) + '" data-testid="home-search" aria-label="Zoek in Sisu, Deutz en inventarisfoto\'s">' +
       '<div class="hres" data-testid="home-results">' + homeResults(hq) + '</div><div class="hrest"' + (hq ? ' style="display:none"' : '') + '>' +
-      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; er wordt geen voorraad aan boord getoond.</span></div>' +
+      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; er wordt geen voorraad aan boord getoond.</span></div>' + installHtml() +
       '<h3 class="sec">Machines</h3>' +
       MACHINES.map((m) => '<a class="card tap mcard" href="#/index/' + m.id + '" style="color:inherit;text-decoration:none"><div class="ico">' + m.ico + '</div><div class="txt"><h2>' + m.name + '</h2><div class="muted small" data-testid="home-' + m.id + '">' +
         (m.id === 'sisu' ? BOOK.sections.length + ' secties · ' + PARTS.length + ' catalogusregels · alles nog needs_review' : DZ.sections.length + ' secties · ' + DZP.length + ' catalogusregels op ' + DZ.part_pages_count + ' pagina\'s · ' + DZ.pages.length + ' paginafoto\'s · alles nog needs_review') + '</div></div><div class="go">›</div></a>').join('') +
@@ -298,6 +408,7 @@ const screens = {
         '<div class="mtbanner" data-testid="match-banner"><b>PROEF – niet bevestigd, geen voorraad</b></div>' +
         '<div class="tiles" data-testid="mt-tiles">' + GKEYS.map((k) => { const G = MT_GROUPS[k]; const c = MT.filter((x) => x.group === k).length;
           return '<a class="tile g-' + k + '" data-testid="mt-group-' + k + '" href="#/match/' + k + '"><span class="tn">' + c + '</span><span class="tt">' + G.t + '</span><span class="ts">' + (k === 'geen' ? 'ongekoppeld' : 'proef · niet bevestigd') + '</span></a>'; }).join('') + '</div>' +
+        rcList() +
         '<details class="info" data-testid="mt-info"><summary>ⓘ Uitleg</summary><div>' +
           '<p>Uit matching-trial/trial-candidates.csv (9 dec). Niets is gekoppeld, geen machine toegewezen, niets telt als voorraad aan boord. Alle 113 inventarisfoto\'s blijven ongekoppeld.</p>' +
           GKEYS.map((k) => '<p><b>' + MT_GROUPS[k].t + '</b>: ' + esc(MT_GROUPS[k].d) + '</p>').join('') +
@@ -326,7 +437,7 @@ const screens = {
         '<div class="pane"><h3>📦 Inventarisfoto</h3><a href="#/foto/inv/' + enc(x.photo) + '"><img data-testid="mt-inv-photo" src="data/inventaris/' + enc(x.photo) + '" alt="Inventarisfoto ' + esc(x.id) + '"></a><p class="hint" style="margin:6px 4px 0">' + esc(shortName(rec)) + '<br>Tik: groot + bestandsnaam</p></div>' +
         (L ? '<div class="pane"><h3>📄 Catalogus' + (x.lines_kind === 'near' ? ' (bijna-nummer)' : '') + '</h3><a href="#/foto/' + (L.machine === 'Sisu' ? 'sisu' : 'deutz') + '/' + enc(L.source_photo) + '"><img data-testid="mt-cat-page" src="' + pageImg(L) + '" alt="Catalogusbladzijde ' + esc(L.page_code) + '"></a><p class="hint" style="margin:6px 4px 0">' + esc(L.machine + ' ' + L.page_code) + '<br>pos ' + esc(L.pos || '—') + ' · ' + esc(L.part_number_printed) + (x.lines.length > 1 ? '<br><a href="#/match/item/' + x.id + '/' + ((k + 1) % x.lines.length) + '">regel ' + (k + 1) + '/' + x.lines.length + ' · volgende ›</a>' : '') + '</p></div>'
            : '<div class="pane"><h3>📄 Catalogus</h3><div class="empty-photo"><div style="font-size:2rem">—</div><b>Geen regel genoemd</b><span class="small">De proef noemde geen catalogusregel.</span></div></div>') +
-      '</div>' +
+      '</div>' + rcBox(x) +
       '<details class="info more" data-testid="mt-more"><summary>Meer over dit item</summary><div>' +
         '<div class="card"><h2>Op het label (zoals geschreven)</h2><dl class="kv"><dt>Nummers</dt><dd>' + (esc(x.numbers_as_written) || '<span class="muted">geen nummer</span>') + '</dd><dt>Labeltekst</dt><dd>' + (esc(x.label_text_as_written) || '—') + '</dd></dl></div>' +
         '<div class="card"><h2>Uitkomst proef</h2><dl class="kv"><dt>Proefresultaat</dt><dd>' + esc(TRIAL_TXT[x.trial_result] || x.trial_result) + (x.machine ? ' · ' + esc(x.machine) : '') + '</dd>' +
@@ -337,7 +448,7 @@ const screens = {
           '</ul><p class="hint">Catalogusaantal is geen voorraad aan boord.</p></div>' : '') +
         '<div class="card" style="background:var(--bg)" data-testid="mt-status"><b class="small">Stand van de inventarisfoto (onveranderd)</b><dl class="kv"><dt>Status</dt><dd>ongekoppeld</dd><dt>Machine</dt><dd>geen</dd><dt>Aan boord</dt><dd><span class="muted">niet geteld</span></dd></dl></div>' +
       '</div></details>' +
-      '<details class="info more" data-testid="mt-all"><summary>Alle ' + xs.length + ' in ' + esc(G.t.toLowerCase()) + '</summary><ul class="mtlist">' + xs.map((y, j) => { const bb = bigNum(INVR[y.photo] || {}); return '<li data-href="' + href(j) + '"' + (j === pos ? ' style="background:var(--chip)"' : '') + '><img loading="lazy" src="data/inventaris-thumbs/' + enc(y.photo) + '" alt=""><div><b>' + (esc(bb.n) || 'geen nummer') + '</b><small>' + esc(y.id) + ' · ' + esc(MT_SUBS[y.sub]) + '</small></div><span class="muted">›</span></li>'; }).join('') + '</ul></details>' +
+      '<details class="info more" data-testid="mt-all"><summary>Alle ' + xs.length + ' in ' + esc(G.t.toLowerCase()) + '</summary><ul class="mtlist">' + xs.map((y, j) => { const bb = bigNum(INVR[y.photo] || {}); return '<li data-href="' + href(j) + '"' + (j === pos ? ' style="background:var(--chip)"' : '') + '><img loading="lazy" src="data/inventaris-thumbs/' + enc(y.photo) + '" alt=""><div><b>' + (esc(bb.n) || 'geen nummer') + '</b><small>' + esc(y.id) + ' · ' + esc(MT_SUBS[y.sub]) + rcSavedBadge(y.id) + '</small></div><span class="muted">›</span></li>'; }).join('') + '</ul></details>' +
       '</div>';
   },
 
@@ -677,7 +788,7 @@ document.addEventListener('click', (e) => {
     const iq = document.querySelector('.invq'); if (iq) filterInv(iq); }
 });
 let msx = null, msy = null;
-document.addEventListener('touchstart', (e) => { if (e.target.closest('.mtswipe')) { msx = e.touches[0].clientX; msy = e.touches[0].clientY; } else msx = null; }, { passive: true });
+document.addEventListener('touchstart', (e) => { if (e.target.closest('.mtswipe') && !e.target.closest('.rcbox')) { msx = e.touches[0].clientX; msy = e.touches[0].clientY; } else msx = null; }, { passive: true });
 document.addEventListener('touchend', (e) => { if (msx == null) return; const dx = e.changedTouches[0].clientX - msx, dy = e.changedTouches[0].clientY - msy; msx = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const s = document.querySelector('.mtswipe'); const h = s && (dx < 0 ? s.dataset.next : s.dataset.prev); if (h) location.hash = h; } });
 document.addEventListener('keydown', (e) => { const s = document.querySelector('.mtswipe'); if (!s || /INPUT/.test(document.activeElement.tagName)) return; const h = e.key === 'ArrowRight' ? s.dataset.next : e.key === 'ArrowLeft' ? s.dataset.prev : ''; if (h) location.hash = h; });

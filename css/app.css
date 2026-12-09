@@ -179,3 +179,32 @@ details.info { border: 1px solid var(--line); border-radius: 12px; background: v
 /* v0.5.0: gedrukte regels onder het boek */
 .pagerows h3 { margin: 0 0 6px; font-size: .95rem; } .pagerows.target { outline: 2px solid var(--acc); outline-offset: -2px; }
 table.parts.mini { font-size: .84rem; } table.parts.mini td { padding: 6px 4px; } table.parts.mini td.pn { white-space: nowrap; }
+
+/* v0.6.0 Matching: OK / eigen nummer, bewaard voor controle */
+.rcbox { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; display: block; }
+.rcbox h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.rcbox .btn { width: 100%; margin-top: 8px; }
+.rcbox .rcq { margin: 0 0 4px; }
+.rcbox .rclabel { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+.rcbox .rcinput { width: 100%; box-sizing: border-box; min-height: 56px; font-size: 1.25rem; padding: 8px 12px; border: 2px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--fg); font-family: inherit; }
+.rcbox .rcsaved { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #e6f4ea; color: #14532d; border: 2px solid #86c79a; display: flex; flex-direction: column; gap: 2px; }
+.rcbox .rcsaved span { font-size: .82rem; }
+.rcbox .rcnote { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+.rcbox .rcmsg { margin: 6px 0 0; font-weight: 600; color: var(--warn); }
+.rcbox .rcmsg:empty { display: none; }
+/* v0.6.1 Geen match: beschrijving naast het nummer */
+.rcbox .rclabel { margin-top: 10px; }
+.rcbox .rcdesc { min-height: 72px; font-size: 1.05rem; resize: vertical; line-height: 1.3; }
+.rcbox .rcor { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.rcsaved .rcline, .rclines .rcline { display: block; font-weight: 700; }
+.rcsaved .rcline small, .rclines .rcline small { font-weight: 600; opacity: .8; }
+.rcsaved .rcline small { font-size: .8rem; }
+/* v0.6.2 Start: knop om de app op de telefoon te zetten */
+.instbox { margin: 10px 0 4px; }
+.instbox .instbtn { width: 100%; min-height: 60px; font-size: 1.15rem; }
+.instbox .instdone { width: 100%; min-height: 56px; background: #e6f4ea; color: #14532d; border-color: #86c79a; cursor: default; }
+.instpanel { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 8px; }
+.instpanel .instlead { margin: 0 0 6px; font-weight: 700; }
+.instpanel .inststeps { margin: 6px 0; }
+.instpanel ol { margin: 4px 0 6px; padding-left: 22px; }
+.instpanel li { margin: 3px 0; }
