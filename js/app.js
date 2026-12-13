@@ -1,9 +1,9 @@
 // Onderdelen – Amadeus Aquamarijn. Versie 0.6.3 (0.6.2 + knop 'Stuur naar Yuki' (export van bewaarde keuzes, alleen lezen); 0.6.2 = 0.6.1 + knop 'Zet als app op je telefoon' op Start; 0.6.1 = 0.6.0 + beschrijving naast het nummer bij Geen match; 0.6.0 = 0.5.0 + OK en getypt nummer bewaren voor later nalopen bij Matching, alleen in localStorage; 0.5.0 = 0.4.0 + gedrukte onderdeelregels onder elke boekpagina; 0.4.0 = 0.3.0 + home-zoeken, fotomuur, matching in tegels/één item per keer, Deutz-index zonder open kruisverwijzing): Sisu- en Deutz-catalogus, boek + index, zoekbare inventarisfoto's, matchingmenu (PROEF: kandidaten, niets gekoppeld, geen voorraad).
-const VERSION = '0.6.3';
+const VERSION = '0.6.4';
 const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enc = encodeURIComponent;
-let BOOK, PARTS, INV, DZ, DZP, INVR, MT; let DZX = [], DZIS = [];
+let BOOK, PARTS, INV, DZ, DZP, INVR, MT, VRJ; let DZX = [], DZIS = [];
 
 const MACHINES = [
   { id: 'sisu', name: 'Sisu', ico: '⚙️', loaded: true },
@@ -13,8 +13,9 @@ const MACHINES = [
 async function load() {
   const j = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
   let R;
-  [BOOK, PARTS, INV, DZ, DZP, R, MT] = await Promise.all([j('data/sisu/sisu-book.json'), j('data/sisu/sisu-parts.json'), j('data/inventaris.json'), j('data/deutz/deutz-book.json'), j('data/deutz/deutz-parts.json'), j('data/inventaris-records.json'), j('data/matching-trial.json')]);
+  [BOOK, PARTS, INV, DZ, DZP, R, MT, VRJ] = await Promise.all([j('data/sisu/sisu-book.json'), j('data/sisu/sisu-parts.json'), j('data/inventaris.json'), j('data/deutz/deutz-book.json'), j('data/deutz/deutz-parts.json'), j('data/inventaris-records.json'), j('data/matching-trial.json'), j('data/voorraad.json').catch(() => null)]);
   INVR = {}; R.records.forEach((r) => { INVR[r.photo] = r; }); MT = MT.items;
+  if (VRJ && Array.isArray(VRJ.items)) vrInit(VRJ); else VRERR = 'data/voorraad.json kon niet geladen worden.';
   await loadIndexes(); buildSeq();
 }
 
@@ -233,7 +234,7 @@ function partsTable(rows, m) {
   if (!rows.length) return '<p class="empty">Geen regels.</p>';
   return '<table class="parts"><thead><tr><th>Pos</th><th>Bestelnr.</th><th>Omschrijving</th><th>Cat. aantal*</th></tr></thead><tbody>' +
     rows.map((i) => { const r = SRC[i]; const sub = m === 'sisu' ? r.name_fi : r.name_de;
-      return '<tr data-href="#/' + m + '/onderdeel/' + i + '"><td class="pos">' + esc(r.pos) + '</td><td class="pn">' + (esc(r.part_number_printed) || '<span class="muted">—</span>') + '</td><td>' +
+      return '<tr data-href="#/' + m + '/onderdeel/' + i + '"><td class="pos">' + esc(r.pos) + '</td><td class="pn">' + (esc(r.part_number_printed) || '<span class="muted">—</span>') + ((VRPART[m + ':' + i] || { exact: [] }).exact.length ? ' <span class="tag vr sm" title="voorraad aan boord">✅</span>' : '') + '</td><td>' +
         (r.included_in_assembly === 'yes' ? '<span class="plus">+ </span>' : '') + (esc(r.name_en) || '<span class="muted">(geen Engelse naam gedrukt)</span>') + '<small>' + esc(sub) + (r.notes ? ' · ' + esc(r.notes) : '') + '</small></td><td>' + esc(r.qty) + '</td></tr>'; }).join('') +
     '</tbody></table><p class="hint">* Aantal in deze samenstelling volgens de catalogus. Dit is géén voorraad aan boord.</p>';
 }
@@ -253,6 +254,68 @@ const TRIAL_TXT = { candidate_exact: 'kandidaat – exact nummer', candidate_dz_
 const GKEYS = ['kandidaat', 'onzeker', 'bijna', 'geen'];
 const GSHORT = { kandidaat: 'Kandidaat', onzeker: 'Onzeker', bijna: 'Bijna', geen: 'Geen match' };
 const trialOf = (file) => MT.find((x) => x.photo === file);
+
+// ===== Voorraad aan boord (0.6.4): door Rio goedgekeurde voorraad uit data/voorraad.json (alleen lezen, los van inventaris.json) =====
+let VR = [], VRBY = {}, VRPART = {}, VRMETA = {}, VRERR = '';
+const VR_UNSURE = /reference only|probable|if first digit/i;
+const digitRuns = (s) => String(s || '').match(/\d{6,}/g) || [];
+function vrInit(J) {
+  VRMETA = { by: J.approved_by, at: J.approved_at, source: J.source };
+  const pidx = {}; [['sisu', PARTS], ['deutz', DZP]].forEach(([m, A]) => A.forEach((r, i) => { const k = norm(r.part_number_printed); if (k) (pidx[k] = pidx[k] || []).push({ m, i }); }));
+  VR = J.items.map((it) => {
+    const opts = [];
+    String(it.catalogue_number || '').split(/\s+\/\s+|;/).flatMap((s) => s.split('|')).map((s) => s.trim()).filter(Boolean).forEach((s) => {
+      const t = s.replace(/(\d) (?=\d)/g, '$1'), nums = digitRuns(t), clean = (t.match(/^\d+/) || [''])[0] || nums[0] || '', caveat = (s.match(/\(([^)]*)\)/) || [])[1] || '';
+      const old = opts.find((o) => o.clean === clean && clean);
+      if (old) { nums.forEach((n) => { if (!old.nums.includes(n)) old.nums.push(n); }); if (!old.caveat && caveat) { old.printed = s; old.caveat = caveat; old.unsure = VR_UNSURE.test(caveat); } return; }
+      opts.push({ printed: s, clean, nums: nums.length ? nums : (clean ? [clean] : []), caveat, unsure: VR_UNSURE.test(caveat), parts: [] });
+    });
+    opts.forEach((o) => { const seen = {}; o.nums.forEach((n) => (pidx[n] || []).forEach((p) => { const k = p.m + ':' + p.i; if (!seen[k]) { seen[k] = 1; o.parts.push(p); } })); });
+    const x = MT.find((y) => y.id === it.id), names = String(it.catalogue_name || '').split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
+    const e = { id: it.id, photo: x ? x.photo : 'IMG-20261122-' + it.id + '.jpg', verdict: it.final_verdict, machine: it.machine || '', page: it.page || '', name: it.catalogue_name || '', names, note: it.note || '', opts,
+      exact: it.final_verdict !== 'MEERDERE' && opts.length === 1 && !opts[0].unsure };
+    e.key = [e.id, e.machine, e.page, e.verdict, ...names, ...opts.flatMap((o) => [o.printed, ...o.nums])].map(norm).join('|');
+    return e;
+  });
+  VRBY = {}; VRPART = {};
+  VR.forEach((e) => { VRBY[e.id] = e; e.opts.forEach((o) => o.parts.forEach((p) => { const k = p.m + ':' + p.i; const P = VRPART[k] || (VRPART[k] = { exact: [], maybe: [] }); const L = e.exact ? P.exact : P.maybe; if (!L.includes(e)) L.push(e); })); });
+}
+const vrCount = (v) => VR.filter((e) => e.verdict === v).length;
+const vrTag = (e) => e.verdict === 'MEERDERE' ? '<span class="tag vrm" data-testid="vr-tag">✅ VOORRAAD · exact nummer onbekend</span>'
+  : e.verdict === 'KANDIDAAT' ? '<span class="tag vrk" data-testid="vr-tag">✅ VOORRAAD · verdict: kandidaat</span>' : '<span class="tag vr" data-testid="vr-tag">✅ VOORRAAD · bevestigd</span>';
+const vrCode = (e) => e.verdict === 'MEERDERE' ? e.opts.length + ' nummers' : e.opts.map((o) => o.printed).join(' / ') || '—';
+const partOf = (p) => (p.m === 'sisu' ? PARTS : DZP)[p.i];
+const vrPartLink = (p) => { const r = partOf(p); return '<a href="#/' + p.m + '/onderdeel/' + p.i + '">' + (p.m === 'sisu' ? 'Sisu' : 'Deutz') + ' ' + esc(r.page_code) + ' · pos ' + esc(r.pos || '—') + ' · ' + esc(r.name_en || r.name_de || r.name_fi) + ' ›</a>'; };
+function vrRow(e) {
+  return '<li data-k="' + esc(e.key) + '" data-v="' + e.verdict + '" data-href="#/voorraad/' + e.id + '" data-testid="vr-row-' + e.id + '"><img class="hthumb" loading="lazy" src="data/inventaris-thumbs/' + enc(e.photo) + '" alt="">' +
+    '<span class="t"><b class="vrnum">' + esc(vrCode(e)) + '</b><span class="vrname">' + esc(e.name) + '</span><small>' + esc(e.id + ' · ' + e.machine + ' · ' + e.page) + '</small><span class="vrtags">' + vrTag(e) + '</span></span><span class="muted">›</span></li>';
+}
+function filterVr(inp) {
+  const s = norm(inp.value), g = sessionStorage.getItem('gvr') || ''; sessionStorage.setItem('qvr', inp.value); let n = 0;
+  document.querySelectorAll('[data-testid=vr-list] li').forEach((el) => { const hit = (!s || el.dataset.k.includes(s)) && (!g || el.dataset.v === g); el.classList.toggle('hide', !hit); if (hit) n++; });
+  document.querySelectorAll('[data-gvr]').forEach((b) => b.classList.toggle('on', b.dataset.gvr === g));
+  const c = document.querySelector('.vrcount'); if (c) c.textContent = (s || g) ? n + ' van ' + VR.length + ' getoond' + (g ? ' · ' + g.toLowerCase() : '') + (s ? ' · "' + inp.value + '"' : '') : VR.length + ' onderdelen · alles doorzoekbaar';
+}
+document.addEventListener('input', (e) => { const q = e.target.closest && e.target.closest('.vrq'); if (q) filterVr(q); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-gvr]'); if (!b) return; const cur = sessionStorage.getItem('gvr') || '', v = b.dataset.gvr; if (v && v !== cur) sessionStorage.setItem('gvr', v); else sessionStorage.removeItem('gvr'); const q = document.querySelector('.vrq'); if (q) filterVr(q); });
+function vrHomeCard() {
+  return '<a class="card tap mcard vrhome" href="#/voorraad" style="color:inherit;text-decoration:none" data-testid="home-voorraad"><div class="ico">✅</div><div class="txt"><h2>Voorraad aan boord (' + VR.length + ')</h2><div class="muted small">' +
+    vrCount('BEVESTIGD') + ' bevestigd · ' + vrCount('KANDIDAAT') + ' kandidaat · ' + vrCount('MEERDERE') + ' meerdere (exact nummer onbekend) · door Rio goedgekeurd · zoek op nummer of naam</div></div><div class="go">›</div></a>';
+}
+function vrBox(e) {
+  return '<div class="vrbox" data-testid="vr-box"><div>' + vrTag(e) + '</div><div class="small"><b>' + esc(vrCode(e)) + '</b> · ' + esc(e.name) + '</div><div class="small muted">Door Rio goedgekeurd als voorraad · aantal aan boord onbekend</div><a class="btn small" href="#/voorraad/' + e.id + '">Open in Voorraad ›</a></div>';
+}
+function aboardRow(m, i) {
+  const P = VRPART[m + ':' + i], dflt = '<dt>Aan boord</dt><dd><span class="muted">nog niet bekend – pas na bevestigde koppeling</span></dd>'; if (!P) return dflt;
+  const ids = (L) => L.map((e) => '<a href="#/voorraad/' + e.id + '">' + e.id + '</a>').join(', ');
+  return '<dt>Aan boord</dt><dd data-testid="part-aboard">' + (P.exact.length ? '<span class="tag vr">✅ VOORRAAD</span> ' + ids(P.exact) + ' <span class="muted small">· aantal onbekend</span>' : '<span class="muted">niet bevestigd</span>') +
+    (P.maybe.length ? '<br><span class="small">Mogelijk voorraad (exact nummer onbekend): ' + ids(P.maybe) + '</span>' : '') + '</dd>';
+}
+function vrOptHtml(o, e) {
+  const one = (p) => vrPartLink(p) + ' ' + (e.exact ? '<span class="tag vr sm">✅ voorraad</span>' : '<span class="tag vrm sm">mogelijk</span>');
+  const links = o.parts.length ? o.parts.slice(0, 3).map(one).join('<br>') + (o.parts.length > 3 ? '<details class="xs"><summary>+' + (o.parts.length - 3) + ' andere catalogusregels met dit nummer</summary>' + o.parts.slice(3).map(one).join('<br>') + '</details>' : '') : '<small class="muted">niet in de catalogus gevonden</small>';
+  return '<li class="vropt" data-testid="vr-opt"><span class="code">' + esc(o.printed) + '</span><span class="t">' + links + (o.unsure ? '<small>nummer niet zeker (zoals genoteerd)</small>' : '') + '</span></li>';
+}
 const NAME_WORDS = ['flange gasket', 'gasket', 'o-seal', 'o-ring', 'sealing ring', 'rubber seal', 'rubber bend', 'rubber ring', 'seal ring', 'lock nut', 'joint washer', 'compression ring', 'sliding ring', 'main bearing', 'lub pump', 'circlip', 'thermocouple', 'dichtung', 'washer', 'bearing', 'valve', 'instructions', 'pipe', 'element'];
 function shortName(r) {
   const t = (r && r.label_text_as_written || '');
@@ -276,29 +339,34 @@ function homeHits(q) {
   const kd = keyed('dz', DZP, (r) => norm(r.part_number + r.part_number_printed + r.name_en + r.name_de + r.name_fr + r.name_es + r.page_code));
   const ki = keyed('inv', INV.shared, (it) => { const r = INVR[it.file] || {}; return norm(it.file + ' ' + r.label_text_as_written + ' ' + r.numbers_as_written + ' ' + r.notes); });
   const pick = (k) => k.map((x, i) => x.includes(s) ? i : -1).filter((i) => i >= 0);
-  return { sisu: pick(ks), dz: pick(kd), inv: pick(ki).map((i) => INV.shared[i].file) };
+  return { vr: pick(VR.map((e) => e.key)), sisu: pick(ks), dz: pick(kd), inv: pick(ki).map((i) => INV.shared[i].file) };
 }
 function homeResults(q) {
   const H = homeHits(q); if (!H) return q ? '<p class="hint">Typ minstens 2 tekens.</p>' : '';
-  const MAX = 6; const total = H.sisu.length + H.dz.length + H.inv.length;
+  const MAX = 6; const total = H.vr.length + H.sisu.length + H.dz.length + H.inv.length;
   const pile = (ico, title, key, n, rows, more) => '<div class="card hpile" data-testid="hpile-' + key + '"><h2>' + ico + ' ' + title + ' (' + n + ')</h2>' + (n ? '<ul class="secs">' + rows + '</ul>' + (n > MAX ? '<a class="btn small" data-hmore="' + key + '">Alle ' + n + ' tonen ›</a>' : '') : '<p class="muted">Niets gevonden in deze stapel.</p>') + '</div>';
-  const prow = (m, i) => { const r = (m === 'sisu' ? PARTS : DZP)[i]; return '<li data-href="#/' + m + '/onderdeel/' + i + '"><span class="code">' + (esc(r.part_number_printed) || '—') + '</span><span class="t">' + esc(r.name_en || r.name_fi || r.name_de) + '<small>' + (m === 'sisu' ? 'Sisu' : 'Deutz') + ' · ' + esc(r.page_code) + (r.pos ? ' · pos ' + esc(r.pos) : '') + '</small></span><span class="muted">›</span></li>'; };
+  const prow = (m, i) => { const r = (m === 'sisu' ? PARTS : DZP)[i]; return '<li data-href="#/' + m + '/onderdeel/' + i + '"><span class="code">' + (esc(r.part_number_printed) || '—') + '</span><span class="t">' + esc(r.name_en || r.name_fi || r.name_de) + '<small>' + (m === 'sisu' ? 'Sisu' : 'Deutz') + ' · ' + esc(r.page_code) + (r.pos ? ' · pos ' + esc(r.pos) : '') + ((VRPART[m + ':' + i] || { exact: [] }).exact.length ? ' · ✅ voorraad' : '') + '</small></span><span class="muted">›</span></li>'; };
+  const vrow = (e) => '<li data-href="#/voorraad/' + e.id + '"><span class="code">' + esc(vrCode(e)) + '</span><span class="t">' + esc(e.name) + '<small>✅ Voorraad · ' + esc(e.verdict.toLowerCase()) + (e.verdict === 'MEERDERE' ? ' · exact nummer onbekend' : '') + ' · ' + esc(e.id + ' · ' + e.machine) + '</small></span><img class="hthumb" loading="lazy" src="data/inventaris-thumbs/' + enc(e.photo) + '" alt=""></li>';
   const irow = (f) => { const r = INVR[f] || {}, b = bigNum(r), t = trialOf(f);
-    return '<li data-href="#/onbekend/' + enc(f) + '"><span class="code">' + (esc(b.n) || '<span class="muted">geen nr.</span>') + '</span><span class="t">' + esc(shortName(r)) + '<small>Inventarisfoto · ongekoppeld' + (t ? ' · proef: ' + esc(GSHORT[t.group]) + ' (niet bevestigd)' : '') + '</small></span><img class="hthumb" loading="lazy" src="data/inventaris-thumbs/' + enc(f) + '" alt=""></li>'; };
+    return '<li data-href="#/onbekend/' + enc(f) + '"><span class="code">' + (esc(b.n) || '<span class="muted">geen nr.</span>') + '</span><span class="t">' + esc(shortName(r)) + '<small>Inventarisfoto · ' + (t && VRBY[t.id] ? '✅ voorraad' : 'ongekoppeld') + (t ? ' · proef: ' + esc(GSHORT[t.group]) + (VRBY[t.id] ? '' : ' (niet bevestigd)') : '') + '</small></span><img class="hthumb" loading="lazy" src="data/inventaris-thumbs/' + enc(f) + '" alt=""></li>'; };
   return '<p class="hint" data-testid="hsum">' + total + ' treffers voor "' + esc(q) + '" · per stapel hieronder</p>' +
+    pile('✅', 'Voorraad aan boord', 'vr', H.vr.length, H.vr.slice(0, MAX).map((i) => vrow(VR[i])).join('')) +
     pile('⚙️', 'Sisu-onderdelen', 'sisu', H.sisu.length, H.sisu.slice(0, MAX).map((i) => prow('sisu', i)).join('')) +
     pile('🔩', 'Deutz-onderdelen', 'deutz', H.dz.length, H.dz.slice(0, MAX).map((i) => prow('deutz', i)).join('')) +
     pile('📦', 'Inventarisfoto\'s (geschreven op het label)', 'inv', H.inv.length, H.inv.slice(0, MAX).map(irow).join('')) +
-    '<p class="hint">Inventarisfoto\'s blijven ongekoppeld; een treffer is geen match en geen voorraad aan boord.</p>';
+    '<p class="hint">Inventarisfoto\'s blijven ongekoppeld; een treffer is geen match. Alleen items in de stapel Voorraad (✅) zijn door Rio goedgekeurd als voorraad aan boord.</p>';
 }
 const candTag = '<span class="tag cand">KANDIDAAT · niet bevestigd · geen voorraad</span>';
 function candFor(m, i) {
   const M = m === 'sisu' ? 'Sisu' : 'Deutz';
-  return MT.filter((it) => it.group !== 'geen' && it.lines.some((l) => l.machine === M && l.part_index === i));
+  return MT.filter((it) => !VRBY[it.id] && it.group !== 'geen' && it.lines.some((l) => l.machine === M && l.part_index === i));
 }
 function sparePane(m, i) {
-  const c = candFor(m, i);
-  return '<div class="pane"><h3>📦 Foto reserveonderdeel</h3><div class="empty-photo" data-testid="no-spare-photo"><div style="font-size:2rem">🚫📷</div><b>Geen bevestigde onderdeelfoto</b><span class="small">Er is nog geen inventarisfoto aan dit onderdeel gekoppeld. Koppelen komt pas na Rio\'s regels en een tweede controle.</span></div>' +
+  const c = candFor(m, i), P = VRPART[m + ':' + i];
+  const photo = P && P.exact.length ? '<div class="vrpane" data-testid="stock-pane">' + P.exact.map((e) => '<a class="vrph" href="#/voorraad/' + e.id + '"><img src="data/inventaris/' + enc(e.photo) + '" alt="Voorraadfoto ' + esc(e.id) + '"><span>' + vrTag(e) + '<br><small>' + esc(e.id) + ' · aantal onbekend · tik voor details</small></span></a>').join('') + '</div>'
+    : '<div class="empty-photo" data-testid="no-spare-photo"><div style="font-size:2rem">🚫📷</div><b>Geen bevestigde onderdeelfoto</b><span class="small">Er is nog geen inventarisfoto aan dit onderdeel gekoppeld. Koppelen komt pas na Rio\'s regels en een tweede controle.</span></div>';
+  return '<div class="pane"><h3>📦 Foto reserveonderdeel</h3>' + photo +
+    (P && P.maybe.length ? '<div class="candbox" data-testid="maybe-stock"><b>Mogelijk voorraad</b> (exact nummer onbekend): ' + P.maybe.map((e) => '<a href="#/voorraad/' + e.id + '">' + esc(e.id) + ' ›</a>').join(' · ') + '</div>' : '') +
     (c.length ? '<div class="candbox" data-testid="cand-note"><b>Kandidaat uit de matchingproef</b> – niet bevestigd, geen voorraad:<br>' + c.map((it) => '<a href="#/match/item/' + it.id + '">' + esc(it.id) + ' (' + esc(MT_GROUPS[it.group].t.toLowerCase()) + ') ›</a>').join(' · ') + '</div>' : '') + '</div>';
 }
 
@@ -309,13 +377,13 @@ const screens = {
     return top('Onderdelen', 'Amadeus Aquamarijn') +
       '<input class="search hq" type="search" autocomplete="off" placeholder="Zoek in alles: nummer of naam…" value="' + esc(hq) + '" data-testid="home-search" aria-label="Zoek in Sisu, Deutz en inventarisfoto\'s">' +
       '<div class="hres" data-testid="home-results">' + homeResults(hq) + '</div><div class="hrest"' + (hq ? ' style="display:none"' : '') + '>' +
-      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; er wordt geen voorraad aan boord getoond.</span></div>' + installHtml() + sendBtn('start') +
+      '<div class="banner"><b>Versie ' + VERSION + ' – catalogus</b><br><span class="small">Onderdelen opzoeken per machine, in de volgorde van het boek. Inventarisfoto\'s zijn nog niet gekoppeld; alleen de door Rio goedgekeurde voorraad (✅) wordt als voorraad getoond.</span></div>' + vrHomeCard() + installHtml() + sendBtn('start') +
       '<h3 class="sec">Machines</h3>' +
       MACHINES.map((m) => '<a class="card tap mcard" href="#/index/' + m.id + '" style="color:inherit;text-decoration:none"><div class="ico">' + m.ico + '</div><div class="txt"><h2>' + m.name + '</h2><div class="muted small" data-testid="home-' + m.id + '">' +
         (m.id === 'sisu' ? BOOK.sections.length + ' secties · ' + PARTS.length + ' catalogusregels · alles nog needs_review' : DZ.sections.length + ' secties · ' + DZP.length + ' catalogusregels op ' + DZ.part_pages_count + ' pagina\'s · ' + DZ.pages.length + ' paginafoto\'s · alles nog needs_review') + '</div></div><div class="go">›</div></a>').join('') +
       '<h3 class="sec">Niet gekoppeld</h3>' +
       '<a class="card tap mcard" href="#/onbekend" style="color:inherit;text-decoration:none"><div class="ico">📦</div><div class="txt"><h2>Ongekoppeld</h2><div class="muted small">' + n + ' inventarisfoto\'s · geen machine toegewezen · foto\'s zoeken op geschreven nummer en labeltekst</div></div><div class="go">›</div></a>' +
-      '<a class="card tap mcard" href="#/match" style="color:inherit;text-decoration:none" data-testid="home-match"><div class="ico">🧩</div><div class="txt"><h2>Matching (proef)</h2><div class="muted small">Kandidaten ' + mc('kandidaat') + ' · onzeker ' + mc('onzeker') + ' · bijna ' + mc('bijna') + ' · geen match ' + mc('geen') + ' · niet bevestigd, geen voorraad</div></div><div class="go">›</div></a>' +
+      '<a class="card tap mcard" href="#/match" style="color:inherit;text-decoration:none" data-testid="home-match"><div class="ico">🧩</div><div class="txt"><h2>Matching (proef)</h2><div class="muted small">Kandidaten ' + mc('kandidaat') + ' · onzeker ' + mc('onzeker') + ' · bijna ' + mc('bijna') + ' · geen match ' + mc('geen') + ' · niet bevestigd, geen voorraad (behalve de ' + VR.length + ' goedgekeurde voorraad-items)</div></div><div class="go">›</div></a>' +
       '<h3 class="sec">Later</h3><a class="card tap mcard placeholder" href="#/klussen" style="color:inherit;text-decoration:none"><div class="ico">🧰</div><div class="txt"><h2>Klussen &amp; minimum aan boord</h2><div class="muted small">Nog niets ingesteld</div></div><div class="go">›</div></a>' +
       '<h3 class="sec">Test</h3><a class="card tap mcard placeholder" href="#/review" style="color:inherit;text-decoration:none"><div class="ico">🔍</div><div class="txt"><h2>Controle (test)</h2><div class="muted small">Foto en boekpagina naast elkaar · Fout / Onzeker / Match · koppelt niets</div></div><div class="go">›</div></a></div>';
   },
@@ -369,7 +437,7 @@ const screens = {
         '<dt>Opmerking</dt><dd>' + (esc(r.notes) || '—') + '</dd>' +
         '<dt>Hoort bij samenstelling erboven (+)</dt><dd>' + (r.included_in_assembly === 'yes' ? 'ja' : 'nee') + '</dd>' +
         '<dt>Aantal in samenstelling (catalogus)</dt><dd>' + (esc(r.qty) || '<span class="muted">niet gedrukt</span>') + ' <span class="muted small">— geen voorraad</span></dd>' +
-        '<dt>Aan boord</dt><dd><span class="muted">nog niet bekend – pas na bevestigde koppeling</span></dd>' +
+        aboardRow('sisu', i) +
         '<dt>Controle</dt><dd>' + esc(r.check_status) + '</dd></dl></div>' +
       '<div class="row">' + (k > 0 ? '<a class="btn" href="#/sisu/onderdeel/' + list[k - 1] + '">‹ Vorige</a>' : '<span></span>') + (k < list.length - 1 ? '<a class="btn" href="#/sisu/onderdeel/' + list[k + 1] + '">Volgende ›</a>' : '<span></span>') + '</div>';
   },
@@ -436,7 +504,7 @@ const screens = {
         '<dt>Opmerking</dt><dd>' + (esc(r.notes) || '—') + '</dd>' +
         '<dt>Hoort bij samenstelling erboven (+)</dt><dd>' + (r.included_in_assembly === 'yes' ? 'ja' : 'nee') + '</dd>' +
         '<dt>Aantal in samenstelling (catalogus)</dt><dd>' + (esc(r.qty) || '<span class="muted">niet gedrukt</span>') + ' <span class="muted small">— geen voorraad</span></dd>' +
-        '<dt>Aan boord</dt><dd><span class="muted">nog niet bekend – pas na bevestigde koppeling</span></dd>' +
+        aboardRow('deutz', i) +
         '<dt>Controle</dt><dd>' + esc(r.check_status) + '</dd></dl></div>' +
       '<div class="row">' + (k > 0 ? '<a class="btn" href="#/deutz/onderdeel/' + list[k - 1] + '">‹ Vorige</a>' : '<span></span>') + (k < list.length - 1 ? '<a class="btn" href="#/deutz/onderdeel/' + list[k + 1] + '">Volgende ›</a>' : '<span></span>') + '</div>';
   },
@@ -460,7 +528,7 @@ const screens = {
     const bar = '<div class="cbar" data-testid="inv-countbar" role="group" aria-label="Aantallen per proefgroep (filter)"><button class="cb all' + (!g ? ' on' : '') + '" data-ginv="" data-g=""><b>' + INV.shared.length + '</b><span>Alle</span></button>' +
       GKEYS.map((k) => '<button class="cb g-' + k + (g === k ? ' on' : '') + '" data-ginv="' + k + '" data-testid="cb-' + k + '"><b>' + cnt(k) + '</b><span>' + GSHORT[k] + '</span></button>').join('') + '</div>';
     return top('Ongekoppeld', INV.shared.length + ' inventarisfoto\'s · geen machine', '#/') +
-      bar + '<p class="hint" data-testid="inv-note">Kleurstreep = proefgroep, <b>proef, niet bevestigd</b>. Geen voorraad aan boord, niets is gekoppeld.</p>' +
+      bar + '<p class="hint" data-testid="inv-note">Kleurstreep = proefgroep, <b>proef, niet bevestigd</b>. Niets is gekoppeld. Alleen foto\'s met ✅ Voorraad zijn door Rio goedgekeurd als voorraad aan boord.</p>' +
       '<input class="search invq" type="search" autocomplete="off" placeholder="Zoek nummer of labeltekst…" value="' + esc(q) + '" data-testid="inv-search"><p class="hint invcount" data-testid="inv-count"></p>' +
       '<div class="grid wall" data-testid="inv-grid">' + INV.shared.map((it) => { const r = INVR[it.file] || {}, t = trialOf(it.file), b = bigNum(r);
         const key = norm(it.file + ' ' + (r.label_text_as_written || '') + ' ' + (r.numbers_as_written || '') + ' ' + (r.notes || ''));
@@ -468,7 +536,7 @@ const screens = {
           '<img loading="lazy" src="data/inventaris-thumbs/' + enc(it.file) + '" alt="Inventarisfoto ' + esc(b.n || 'zonder nummer') + '">' +
           '<span class="wnum">' + (b.n ? esc(b.n) : '<span class="muted">geen nummer</span>') + '</span>' +
           '<span class="wname">' + esc(shortName(r)) + (b.more ? ' · +' + b.more : '') + '</span>' +
-          '<span class="wg g-' + (t ? t.group : 'geen') + '">' + esc(t ? GSHORT[t.group] : '') + ' · proef</span></a>'; }).join('') + '</div>' +
+          '<span class="wg g-' + (t ? t.group : 'geen') + '">' + esc(t ? GSHORT[t.group] : '') + ' · proef</span>' + (t && VRBY[t.id] ? '<span class="vbadge" data-testid="vbadge">✅ Voorraad</span>' : '') + '</a>'; }).join('') + '</div>' +
       '<h3 class="sec">Per machine</h3>' +
       MACHINES.map((m) => '<div class="card"><h2>' + m.ico + ' Ongekoppeld bij ' + m.name + '</h2><p class="muted">' + (INV.per_machine[m.id] || []).length + ' – nog niets</p></div>').join('') +
       '<p class="hint">Alle foto\'s hierboven staan in de gedeelde stapel zonder machine. Tik op een foto om hem te openen; daar staat ook de bestandsnaam.</p>';
@@ -479,16 +547,45 @@ const screens = {
     const r = INVR[file] || {}; const m = MT.find((x) => x.photo === file);
     return top(esc(file), 'Gedeelde stapel', '#/onbekend') +
       '<a href="#/foto/inv/' + enc(file) + '"><img class="big" src="data/inventaris/' + enc(file) + '" alt="' + esc(file) + '"></a>' +
-      '<div class="card"><dl class="kv"><dt>Bestand</dt><dd>' + esc(file) + '</dd><dt>Machine</dt><dd>geen</dd><dt>Status</dt><dd>ongekoppeld</dd><dt>Gekoppeld onderdeel</dt><dd>geen</dd><dt>Aan boord</dt><dd><span class="muted">niet geteld</span></dd></dl></div>' +
+      '<div class="card"><dl class="kv"><dt>Bestand</dt><dd>' + esc(file) + '</dd><dt>Machine</dt><dd>geen</dd><dt>Status</dt><dd>ongekoppeld</dd><dt>Gekoppeld onderdeel</dt><dd>geen</dd><dt>Aan boord</dt><dd data-testid="inv-aboard">' + (m && VRBY[m.id] ? vrTag(VRBY[m.id]) + ' <a href="#/voorraad/' + m.id + '">Open ›</a> <span class="muted small">aantal onbekend</span>' : '<span class="muted">niet geteld</span>') + '</dd></dl></div>' +
       '<div class="card" data-testid="inv-transcript"><h2>Op het label (overgetypt)</h2><dl class="kv"><dt>Labeltekst</dt><dd>' + (esc(r.label_text_as_written) || '<span class="muted">—</span>') + '</dd><dt>Nummers</dt><dd>' + (esc(r.numbers_as_written) || '<span class="muted">geen nummer</span>') + '</dd>' +
         '<dt>Leesbaar</dt><dd>' + esc(r.readable) + '</dd><dt>Opmerking</dt><dd>' + (esc(r.notes) || '—') + '</dd><dt>Controle</dt><dd>' + esc(r.check_status) + '</dd></dl><p class="hint">Zoals geschreven, uit inventory-records/out/' + esc(r.slice) + '/records.csv. Tekst op een label is geen telling aan boord.</p></div>' +
       (m ? '<div class="card"><h2>🧩 Matchingproef</h2><p>' + (m.group === 'geen' ? '<span class="tag nomatch">' : candTag.replace('KANDIDAAT · niet bevestigd · geen voorraad', '')) + esc(MT_GROUPS[m.group].t) + ' · ' + esc(MT_SUBS[m.sub]) + '</span></p><p class="hint">Proef, niet bevestigd. Deze foto blijft ongekoppeld.</p><a class="btn small" href="#/match/item/' + m.id + '">Bekijk in Matching ›</a></div>' : '');
   },
 
+  voorraad() {
+    const q = sessionStorage.getItem('qvr') || '', g = sessionStorage.getItem('gvr') || '';
+    const bar = '<div class="cbar vr4" data-testid="vr-countbar" role="group" aria-label="Aantallen per verdict (filter)"><button class="cb all' + (!g ? ' on' : '') + '" data-gvr="" data-testid="vr-cb-all"><b>' + VR.length + '</b><span>Alle</span></button>' +
+      [['BEVESTIGD', 'Bevestigd'], ['KANDIDAAT', 'Kandidaat'], ['MEERDERE', 'Meerdere']].map(([k, l]) => '<button class="cb vc-' + k + (g === k ? ' on' : '') + '" data-gvr="' + k + '" data-testid="vr-cb-' + k + '"><b>' + vrCount(k) + '</b><span>' + l + '</span></button>').join('') + '</div>';
+    if (VRERR) return top('✅ Voorraad aan boord', 'niet geladen', '#/') + '<p class="warnbox">' + esc(VRERR) + '</p>';
+    return top('✅ Voorraad aan boord (' + VR.length + ')', 'Goedgekeurd door ' + esc(VRMETA.by) + ' · ' + esc(String(VRMETA.at).slice(0, 10) + ' ' + String(VRMETA.at).slice(11, 16)), '#/') +
+      '<div class="vrbanner" data-testid="vr-banner"><b>' + VR.length + ' onderdelen = ' + vrCount('BEVESTIGD') + ' bevestigd + ' + vrCount('KANDIDAAT') + ' kandidaat + ' + vrCount('MEERDERE') + ' meerdere</b><br><span class="small">Aantallen aan boord zijn onbekend: de lijst geeft geen aantallen (het catalogusaantal is geen voorraad). Bij <b>meerdere</b> is het exacte catalogusnummer nog onbekend.</span></div>' +
+      bar + '<input class="search vrq" type="search" autocomplete="off" placeholder="Zoek nummer of naam…" value="' + esc(q) + '" data-testid="vr-search"><p class="hint vrcount" data-testid="vr-count"></p>' +
+      '<ul class="secs vrlist" data-testid="vr-list">' + VR.map(vrRow).join('') + '</ul>' +
+      '<details class="info" data-testid="vr-info"><summary>ⓘ Uitleg</summary><div><p><b>Bevestigd</b>: Rio heeft dit onderdeel goedgekeurd als voorraad, met één catalogusnummer. <b>Kandidaat</b>: ook goedgekeurd als voorraad, maar het verdict van de lijst is kandidaat (WA0039, WA0085). <b>Meerdere</b>: voorraad, maar het exacte nummer is onbekend; alle mogelijke nummers staan erbij en worden nergens als exacte match gemarkeerd.</p><p>Alle andere inventarisfoto\'s blijven ongekoppeld en tellen niet als voorraad.</p></div></details>';
+  },
+
+  voorraadItem(id) {
+    const e = VRBY[id]; if (!e) return top('Niet gevonden', '', '#/voorraad');
+    const k = VR.indexOf(e), prev = VR[k - 1], next = VR[k + 1], rec = INVR[e.photo] || {};
+    return top(esc(vrCode(e)), esc(e.id) + ' · ' + esc(e.machine) + ' · voorraad', '#/voorraad') +
+      '<p class="mtlabels">' + vrTag(e) + '</p>' +
+      (e.verdict === 'MEERDERE' ? '<div class="vrbanner warn" data-testid="vr-unknown"><b>exact nummer onbekend</b><br><span class="small">Rio heeft dit als voorraad goedgekeurd, maar het exacte catalogusnummer staat niet vast. Alle ' + e.opts.length + ' opties staan hieronder; geen enkel catalogusonderdeel is als exacte match gemarkeerd.</span></div>' : '') +
+      (e.verdict === 'KANDIDAAT' ? '<div class="vrbanner" data-testid="vr-kand"><b>Goedgekeurd als voorraad · verdict: kandidaat</b><br><span class="small">Het verdict in de lijst is kandidaat (nog geen volledige bevestiging van het nummer).</span></div>' : '') +
+      '<a href="#/foto/inv/' + enc(e.photo) + '"><img class="big" data-testid="vr-photo" src="data/inventaris/' + enc(e.photo) + '" alt="Inventarisfoto ' + esc(e.id) + '"></a>' +
+      '<div class="card"><h2>' + (e.verdict === 'MEERDERE' ? 'Mogelijke catalogusnummers (' + e.opts.length + ')' : 'Catalogusnummer' + (e.opts.length > 1 ? 's' : '')) + '</h2><ul class="secs vropts" data-testid="vr-opts">' + e.opts.map((o) => vrOptHtml(o, e)).join('') + '</ul></div>' +
+      '<div class="card" data-testid="vr-facts"><dl class="kv"><dt>Naam (catalogus)</dt><dd>' + (e.names.length > 1 ? e.names.map(esc).join('<br>') : esc(e.name) || '—') + '</dd><dt>Machine</dt><dd>' + esc(e.machine) + '</dd><dt>Pagina</dt><dd>' + esc(e.page) + '</dd>' +
+        '<dt>Verdict</dt><dd>' + esc(e.verdict.toLowerCase()) + '</dd><dt>Aan boord</dt><dd>voorraad (door ' + esc(VRMETA.by) + ' goedgekeurd) · <span class="muted">aantal onbekend</span></dd>' +
+        '<dt>Inventarisfoto</dt><dd>' + esc(e.photo) + '</dd><dt>Op het label</dt><dd>' + (esc(rec.label_text_as_written) || '—') + '</dd></dl>' +
+        '<a class="btn small" href="#/match/item/' + e.id + '">Bekijk in Matching ›</a> <a class="btn small" href="#/onbekend/' + enc(e.photo) + '">Fotokaart ›</a></div>' +
+      '<details class="info"><summary>Notitie uit de lijst</summary><div><p class="small" data-testid="vr-note">' + (esc(e.note) || '—') + '</p></div></details>' +
+      '<div class="row">' + (prev ? '<a class="btn" href="#/voorraad/' + prev.id + '">‹ ' + prev.id + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/voorraad/' + next.id + '">' + next.id + ' ›</a>' : '<span></span>') + '</div>';
+  },
+
   match(g, n) {
     if (!g || !MT_GROUPS[g]) {
       return top('🧩 Matching', 'Proef · alleen kandidaten', '#/') +
-        '<div class="mtbanner" data-testid="match-banner"><b>PROEF – niet bevestigd, geen voorraad</b></div>' +
+        '<div class="mtbanner" data-testid="match-banner"><b>PROEF – niet bevestigd, geen voorraad</b><br><span class="small">Uitzondering: de ' + VR.length + ' door Rio goedgekeurde voorraad-items (✅) · <a href="#/voorraad">Voorraad ›</a></span></div>' +
         '<div class="tiles" data-testid="mt-tiles">' + GKEYS.map((k) => { const G = MT_GROUPS[k]; const c = MT.filter((x) => x.group === k).length;
           return '<a class="tile g-' + k + '" data-testid="mt-group-' + k + '" href="#/match/' + k + '"><span class="tn">' + c + '</span><span class="tt">' + G.t + '</span><span class="ts">' + (k === 'geen' ? 'ongekoppeld' : 'proef · niet bevestigd') + '</span></a>'; }).join('') + '</div>' +
         sendBtn('match') +
@@ -509,7 +606,7 @@ const screens = {
     const href = (j) => '#/match/item/' + xs[j].id;
     const lineHref = (l) => '#/' + (l.machine === 'Sisu' ? 'sisu' : 'deutz') + '/onderdeel/' + l.part_index;
     const pageImg = (l) => l.machine === 'Sisu' ? viewImg(l.source_photo) : dzView(l.source_photo);
-    const tag = x.group === 'geen' ? '<span class="tag nomatch">GEEN MATCH · blijft ongekoppeld</span>' : candTag;
+    const E = VRBY[x.id], tag = E ? vrTag(E) : x.group === 'geen' ? '<span class="tag nomatch">GEEN MATCH · blijft ongekoppeld</span>' : candTag;
     const rec = INVR[x.photo] || {}, b = bigNum(rec);
     const tabs = '<div class="mttabs" data-testid="mt-tabs"><a class="iconbtn back" href="#/match" aria-label="Matching-tegels" style="display:flex;align-items:center;justify-content:center;text-decoration:none">←</a>' +
       GKEYS.map((gk) => '<a class="mttab g-' + gk + (gk === x.group ? ' on' : '') + '" data-testid="mt-tab-' + gk + '" href="#/match/' + gk + '"><b>' + MT.filter((y) => y.group === gk).length + '</b><span>' + GSHORT[gk] + '</span></a>').join('') + '</div>';
@@ -521,7 +618,7 @@ const screens = {
         '<div class="pane"><h3>📦 Inventarisfoto</h3><a href="#/foto/inv/' + enc(x.photo) + '"><img data-testid="mt-inv-photo" src="data/inventaris/' + enc(x.photo) + '" alt="Inventarisfoto ' + esc(x.id) + '"></a><p class="hint" style="margin:6px 4px 0">' + esc(shortName(rec)) + '<br>Tik: groot + bestandsnaam</p></div>' +
         (L ? '<div class="pane"><h3>📄 Catalogus' + (x.lines_kind === 'near' ? ' (bijna-nummer)' : '') + '</h3><a href="#/foto/' + (L.machine === 'Sisu' ? 'sisu' : 'deutz') + '/' + enc(L.source_photo) + '"><img data-testid="mt-cat-page" src="' + pageImg(L) + '" alt="Catalogusbladzijde ' + esc(L.page_code) + '"></a><p class="hint" style="margin:6px 4px 0">' + esc(L.machine + ' ' + L.page_code) + '<br>pos ' + esc(L.pos || '—') + ' · ' + esc(L.part_number_printed) + (x.lines.length > 1 ? '<br><a href="#/match/item/' + x.id + '/' + ((k + 1) % x.lines.length) + '">regel ' + (k + 1) + '/' + x.lines.length + ' · volgende ›</a>' : '') + '</p></div>'
            : '<div class="pane"><h3>📄 Catalogus</h3><div class="empty-photo"><div style="font-size:2rem">—</div><b>Geen regel genoemd</b><span class="small">De proef noemde geen catalogusregel.</span></div></div>') +
-      '</div>' + rcBox(x) +
+      '</div>' + (E ? vrBox(E) : '') + rcBox(x) +
       '<details class="info more" data-testid="mt-more"><summary>Meer over dit item</summary><div>' +
         '<div class="card"><h2>Op het label (zoals geschreven)</h2><dl class="kv"><dt>Nummers</dt><dd>' + (esc(x.numbers_as_written) || '<span class="muted">geen nummer</span>') + '</dd><dt>Labeltekst</dt><dd>' + (esc(x.label_text_as_written) || '—') + '</dd></dl></div>' +
         '<div class="card"><h2>Uitkomst proef</h2><dl class="kv"><dt>Proefresultaat</dt><dd>' + esc(TRIAL_TXT[x.trial_result] || x.trial_result) + (x.machine ? ' · ' + esc(x.machine) : '') + '</dd>' +
@@ -530,9 +627,9 @@ const screens = {
         (x.lines.length ? '<div class="card" data-testid="mt-lines"><h2>' + (x.lines_kind === 'near' ? 'Regel die de proef als bijna-nummer noemt' : 'Catalogusregel' + (x.lines.length > 1 ? 's' : '') + ' die de proef noemt') + '</h2><ul class="secs">' +
           x.lines.map((l, j) => '<li' + (j === k ? ' style="background:var(--chip)"' : '') + ' data-href="#/match/item/' + x.id + '/' + j + '"><span class="code">' + esc(l.part_number_printed) + '</span><span class="t">' + esc(l.name_en) + '<small>' + esc(l.machine + ' ' + l.page_code + ' · pos ' + (l.pos || '—')) + (j === k ? ' · staat hierboven' : ' · tik om naast de foto te zetten') + '</small></span><a class="btn small" style="flex:none;min-height:40px" href="' + lineHref(l) + '">Regel</a></li>').join('') +
           '</ul><p class="hint">Catalogusaantal is geen voorraad aan boord.</p></div>' : '') +
-        '<div class="card" style="background:var(--bg)" data-testid="mt-status"><b class="small">Stand van de inventarisfoto (onveranderd)</b><dl class="kv"><dt>Status</dt><dd>ongekoppeld</dd><dt>Machine</dt><dd>geen</dd><dt>Aan boord</dt><dd><span class="muted">niet geteld</span></dd></dl></div>' +
+        (E ? '<div class="card" style="background:var(--bg)" data-testid="mt-status"><b class="small">Stand van de inventarisfoto</b><dl class="kv"><dt>Status</dt><dd>ongekoppeld (niet aan een catalogusregel gekoppeld)</dd><dt>Aan boord</dt><dd>voorraad – door Rio goedgekeurd · aantal onbekend</dd></dl></div>' : '<div class="card" style="background:var(--bg)" data-testid="mt-status"><b class="small">Stand van de inventarisfoto (onveranderd)</b><dl class="kv"><dt>Status</dt><dd>ongekoppeld</dd><dt>Machine</dt><dd>geen</dd><dt>Aan boord</dt><dd><span class="muted">niet geteld</span></dd></dl></div>') +
       '</div></details>' +
-      '<details class="info more" data-testid="mt-all"><summary>Alle ' + xs.length + ' in ' + esc(G.t.toLowerCase()) + '</summary><ul class="mtlist">' + xs.map((y, j) => { const bb = bigNum(INVR[y.photo] || {}); return '<li data-href="' + href(j) + '"' + (j === pos ? ' style="background:var(--chip)"' : '') + '><img loading="lazy" src="data/inventaris-thumbs/' + enc(y.photo) + '" alt=""><div><b>' + (esc(bb.n) || 'geen nummer') + '</b><small>' + esc(y.id) + ' · ' + esc(MT_SUBS[y.sub]) + rcSavedBadge(y.id) + '</small></div><span class="muted">›</span></li>'; }).join('') + '</ul></details>' +
+      '<details class="info more" data-testid="mt-all"><summary>Alle ' + xs.length + ' in ' + esc(G.t.toLowerCase()) + '</summary><ul class="mtlist">' + xs.map((y, j) => { const bb = bigNum(INVR[y.photo] || {}); return '<li data-href="' + href(j) + '"' + (j === pos ? ' style="background:var(--chip)"' : '') + '><img loading="lazy" src="data/inventaris-thumbs/' + enc(y.photo) + '" alt=""><div><b>' + (esc(bb.n) || 'geen nummer') + '</b><small>' + esc(y.id) + (VRBY[y.id] ? ' · ✅ voorraad' : '') + ' · ' + esc(MT_SUBS[y.sub]) + rcSavedBadge(y.id) + '</small></div><span class="muted">›</span></li>'; }).join('') + '</ul></details>' +
       '</div>';
   },
 
@@ -612,7 +709,7 @@ function pageRowsList(m, p, k, isTarget) {
   return '<div class="card pagerows' + (isTarget ? ' target' : '') + '" data-testid="pagerows" data-photo="' + esc(p.photo) + '" data-count="' + rows.length + '">' + head +
     '<table class="parts mini"><thead><tr><th>Pos</th><th>Bestelnr.</th><th>Omschrijving</th></tr></thead><tbody>' +
     rows.map((i) => { const r = SRC[i];
-      return '<tr data-href="#/' + m + '/onderdeel/' + i + '"><td class="pos">' + esc(r.pos) + '</td><td class="pn">' + (esc(r.part_number_printed) || '<span class="muted">—</span>') + '</td><td>' +
+      return '<tr data-href="#/' + m + '/onderdeel/' + i + '"><td class="pos">' + esc(r.pos) + '</td><td class="pn">' + (esc(r.part_number_printed) || '<span class="muted">—</span>') + ((VRPART[m + ':' + i] || { exact: [] }).exact.length ? ' <span class="tag vr sm" title="voorraad aan boord">✅</span>' : '') + '</td><td>' +
         (r.included_in_assembly === 'yes' ? '<span class="plus">+ </span>' : '') + (esc(r.name_en) || '<span class="muted">(geen Engelse naam gedrukt)</span>') + '</td></tr>'; }).join('') +
     '</tbody></table></div>';
 }
@@ -858,13 +955,14 @@ function filterInv(inp) {
   const c = document.querySelector('.invcount'); if (c) c.textContent = (s || g) ? n + ' van ' + INV.shared.length + ' foto\'s getoond' + (g ? ' · groep ' + GSHORT[g] + ' (proef)' : '') + (s ? ' · "' + inp.value + '"' : '') : INV.shared.length + ' foto\'s · alle doorzoekbaar';
 }
 document.addEventListener('input', (e) => { const q = e.target.closest && e.target.closest('.invq'); if (q) filterInv(q); });
-window.__test = { filterInv: (i) => filterInv(i), xrefRows: (p) => xrefRows(p), xrefItem: (x) => xrefItem(x), DZX: () => DZX, shortName: (r) => shortName(r), bigNum: (r) => bigNum(r) }; // alleen voor tools/screenshots_v03.py
+window.__test = { VR: () => VR, VRPART: () => VRPART, filterInv: (i) => filterInv(i), xrefRows: (p) => xrefRows(p), xrefItem: (x) => xrefItem(x), DZX: () => DZX, shortName: (r) => shortName(r), bigNum: (r) => bigNum(r) }; // alleen voor tools/screenshots_v03.py
 
 // Home-zoeken, telbalk-filter, swipe in Matching.
 document.addEventListener('input', (e) => { const q = e.target.closest && e.target.closest('.hq'); if (!q) return; sessionStorage.setItem('qhome', q.value);
   document.querySelector('.hres').innerHTML = homeResults(q.value); document.querySelector('.hrest').style.display = q.value ? 'none' : ''; });
 document.addEventListener('click', (e) => {
   const mo = e.target.closest('[data-hmore]'); if (mo) { const q = sessionStorage.getItem('qhome') || ''; const k = mo.dataset.hmore;
+    if (k === 'vr') { sessionStorage.setItem('qvr', q); sessionStorage.removeItem('gvr'); location.hash = '#/voorraad'; return; }
     if (k === 'sisu') sessionStorage.setItem('q', q); if (k === 'deutz') sessionStorage.setItem('qdz', q); if (k === 'inv') { sessionStorage.setItem('qinv', q); sessionStorage.removeItem('ginv'); }
     location.hash = k === 'sisu' ? '#/sisu' : k === 'deutz' ? '#/deutz' : '#/onbekend'; return; }
   const cb = e.target.closest('[data-ginv]'); if (cb) { const cur = sessionStorage.getItem('ginv') || ''; const v = cb.dataset.ginv;
@@ -897,12 +995,14 @@ function route() {
   else if (a === 'match') { html = screens.match(b, c); tab = 'match'; }
   else if (a === 'onbekend' && b) html = screens.onbekendItem([b, c].filter(Boolean).join('/'));
   else if (a === 'onbekend') html = screens.onbekend();
+  else if (a === 'voorraad') { html = b ? screens.voorraadItem(b) : screens.voorraad(); tab = 'home'; }
   else if (a === 'klussen') html = screens.klussen();
   else if (a === 'export') { html = exportScreen(); tab = 'home'; }
   else if (a === 'review') { $main.innerHTML = '<p class="loading">Laden…</p>'; document.querySelectorAll('#nav button').forEach((x) => x.classList.remove('on')); window.scrollTo(0, 0); showReview(); return; }
   else html = screens.home();
   $main.innerHTML = html; window.scrollTo(0, 0);
   const iq = document.querySelector('.invq'); if (iq) filterInv(iq);
+  const vq = document.querySelector('.vrq'); if (vq) filterVr(vq);
   document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
   const q = document.getElementById('q');
   if (q) q.addEventListener('input', () => { sessionStorage.setItem(q.dataset.key || 'q', q.value); const pos = q.selectionStart; route(); const q2 = document.getElementById('q'); q2.focus(); q2.setSelectionRange(pos, pos); });

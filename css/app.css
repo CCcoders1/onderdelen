@@ -214,3 +214,15 @@ table.parts.mini { font-size: .84rem; } table.parts.mini td { padding: 6px 4px; 
 .expbtns { display: flex; gap: 8px; } .expbtns .btn { flex: 1; }
 .expstatus { min-height: 1.2em; font-weight: 600; margin: 8px 0; }
 .exptext { width: 100%; box-sizing: border-box; min-height: 320px; font: 0.8rem/1.35 ui-monospace, Menlo, Consolas, monospace; padding: 8px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+/* 0.6.4 voorraad */
+.tag.vr { background: var(--ok); color: #fff; } .tag.vrk { background: #ffe0b2; color: #6b3a00; border: 1px solid #e08a00; } .tag.vrm { background: #e6dcf5; color: #3f2370; } .tag.sm { font-size: .72rem; padding: 1px 8px; }
+.vrbanner { background: #e7f5ec; border: 1px solid var(--ok); border-radius: 12px; padding: 10px 12px; margin: 8px 0; } .vrbanner.warn { background: #efe8fa; border-color: #7b4bb3; }
+[data-theme="dark"] .vrbanner { background: #123424; } [data-theme="dark"] .vrbanner.warn { background: #2a1f45; }
+.vrbox { background: #e7f5ec; border: 1px solid var(--ok); border-radius: 12px; padding: 10px 12px; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } [data-theme="dark"] .vrbox { background: #123424; }
+.cbar.vr4 { grid-template-columns: repeat(4, 1fr); } .cb.vc-BEVESTIGD { border-top-color: var(--ok); } .cb.vc-KANDIDAAT { border-top-color: var(--g-kandidaat); } .cb.vc-MEERDERE { border-top-color: #7b4bb3; }
+.vrlist li.hide { display: none; } .vrlist li { align-items: flex-start; } .vrnum { display: block; color: var(--pri); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .vrname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vrtags { display: block; margin-top: 2px; } .vrtags .tag { font-size: .72rem; padding: 1px 8px; }
+.vropts li { cursor: default; align-items: flex-start; } .vropts li .code { min-width: 100px; overflow-wrap: anywhere; } .vropts li a { color: var(--pri); }
+.vbadge { position: absolute; top: 12px; right: 4px; background: var(--ok); color: #fff; font-size: .62rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
+.vrpane { display: flex; flex-direction: column; gap: 8px; } .vrph { display: block; color: var(--fg); text-decoration: none; } .vrph img { width: 100%; border-radius: 10px; display: block; } .vrph span { display: block; margin-top: 4px; }
